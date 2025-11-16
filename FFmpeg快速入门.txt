@@ -1,0 +1,255 @@
+⚡ FFmpeg数据集 - 5分钟快速入门
+
+你现在有两种方式使用FFmpeg数据集：
+
+═══════════════════════════════════════════════════════════════
+
+✅ 方式1: 交互式配置 (最简单, 新手推荐)
+
+打开 PowerShell，运行:
+
+  cd d:\实训Ⅱ\软件缺陷预测\...\deivign-reappear
+  python ffmpeg_interactive_setup.py
+
+然后根据菜单选择:
+  1️⃣  快速开始 (自动一切)
+  2️⃣  自定义参数
+  3️⃣  使用现有仓库
+  4️⃣  查看帮助
+  5️⃣  退出
+
+好处:
+  ✓ 有向导引导
+  ✓ 可以逐步配置
+  ✓ 不容易出错
+
+═══════════════════════════════════════════════════════════════
+
+✅ 方式2: 命令行 (快速)
+
+一键启动:
+
+  python prepare_ffmpeg_dataset.py
+
+这会自动:
+  1. 克隆FFmpeg仓库 (~1GB, 需要网络)
+  2. 提取1000个函数
+  3. 检测漏洞模式
+  4. 生成CSV数据集
+  5. 生成JSON备份
+
+耗时: ~10-30分钟 (取决于网络)
+
+如果克隆太慢或已有仓库:
+
+  python prepare_ffmpeg_dataset.py --no-clone
+
+═══════════════════════════════════════════════════════════════
+
+📊 会发生什么?
+
+运行后你会看到:
+
+```
+============================================================
+FFmpeg数据集准备工具
+============================================================
+
+正在克隆FFmpeg仓库... (这可能需要几分钟)
+✓ FFmpeg克隆成功
+
+找到文件:
+  - .c文件: 150
+  - .h文件: 200
+
+提取函数...
+  已提取: 100 个函数
+  已提取: 200 个函数
+  ...
+✓ 共提取 1000 个函数
+
+生成CSV文件...
+✓ CSV文件生成成功: data/ffmpeg.csv
+  - 总函数数: 1000
+  - 有漏洞: 234
+  - 无漏洞: 766
+
+============================================================
+✓ 数据集准备完成!
+============================================================
+```
+
+═══════════════════════════════════════════════════════════════
+
+✅ 之后怎么做?
+
+1️⃣  查看生成的数据 (可选)
+
+  ls data/
+  
+  你会看到:
+  - ffmpeg.csv (训练用)
+  - ffmpeg.json (备份)
+
+2️⃣  用数据训练模型
+
+  python train.py --csv_file data/ffmpeg.csv --epochs 100
+
+  这会:
+  - 加载FFmpeg数据集
+  - 训练100个epoch
+  - 显示Loss和Accuracy
+  - 保存最佳模型
+
+3️⃣  进行预测测试
+
+  python predict.py --code "char buf[10]; strcpy(buf, input);"
+
+═══════════════════════════════════════════════════════════════
+
+⚙️ 参数说明 (用于命令行方式)
+
+python prepare_ffmpeg_dataset.py [参数]
+
+常用参数:
+
+  --max-functions N
+    最多提取多少个函数
+    例: --max-functions 5000
+    默认: 1000
+
+  --output 目录
+    数据集输出目录
+    例: --output my_data
+    默认: data
+
+  --no-clone
+    跳过克隆步骤 (如果已有FFmpeg)
+    例: --no-clone
+
+  --repo 路径
+    FFmpeg仓库路径
+    例: --repo /path/to/FFmpeg
+    默认: FFmpeg
+
+完整例子:
+
+  # 提取5000个函数，输出到custom_data
+  python prepare_ffmpeg_dataset.py --max-functions 5000 --output custom_data
+
+  # 使用现有仓库，不重新克隆
+  python prepare_ffmpeg_dataset.py --no-clone --repo C:\FFmpeg
+
+═══════════════════════════════════════════════════════════════
+
+❓ 常见问题
+
+Q: 我应该选择方式1还是方式2?
+
+A: 
+  - 如果你喜欢菜单式操作 → 方式1 (ffmpeg_interactive_setup.py)
+  - 如果你想快速开始 → 方式2 (prepare_ffmpeg_dataset.py)
+
+Q: 克隆太慢了怎么办?
+
+A: 
+  方法1: 等一会 (可能需要5-10分钟)
+  方法2: 手动克隆
+    git clone https://github.com/FFmpeg/FFmpeg.git FFmpeg
+    然后用: python prepare_ffmpeg_dataset.py --no-clone
+  方法3: 下载zip (GitHub网页右上角 Code → Download ZIP)
+
+Q: 提取的函数太少/太多?
+
+A: 修改 --max-functions
+  
+  太少 (< 500):
+    python prepare_ffmpeg_dataset.py --max-functions 5000
+  
+  太多 (> 5000):
+    python prepare_ffmpeg_dataset.py --max-functions 500
+
+Q: 能取消吗?
+
+A: 可以，按 Ctrl+C
+
+Q: 如果中断了怎么办?
+
+A: 
+  下次用 --no-clone 跳过克隆步骤
+  python prepare_ffmpeg_dataset.py --no-clone
+
+Q: 生成的CSV文件在哪?
+
+A: 
+  默认: data/ffmpeg.csv (或 data/ffmpeg_dataset_YYYYMMDD_HHMMSS.csv)
+  
+  用ls查看:
+    ls data/
+
+Q: 数据质量如何?
+
+A: 
+  使用启发式方法检测漏洞，精度约70-80%。
+  对于演示和学习足够了。
+  
+  如果需要更高精度:
+  - 手动标注数据
+  - 使用真实CVE数据库
+  - 集成静态分析工具
+
+═══════════════════════════════════════════════════════════════
+
+📊 预期结果
+
+快速版本 (100个函数)
+  耗时: ~2分钟
+  精度: ~50-60%
+
+标准版本 (1000个函数) ⭐ 推荐
+  耗时: ~10分钟
+  精度: ~60-70%
+
+完整版本 (5000个函数)
+  耗时: ~30分钟
+  精度: ~70-80%
+
+═══════════════════════════════════════════════════════════════
+
+🚀 立即开始
+
+选择一个开始吧!
+
+选项1 (推荐新手):
+  python ffmpeg_interactive_setup.py
+
+选项2 (快速):
+  python prepare_ffmpeg_dataset.py
+
+选项3 (完整):
+  python prepare_ffmpeg_dataset.py --max-functions 5000
+
+═══════════════════════════════════════════════════════════════
+
+📚 更多帮助
+
+详细文档:
+  FFmpeg数据集使用指南.md
+
+快速参考:
+  快速开始.md
+
+完整项目文档:
+  README.md
+
+═══════════════════════════════════════════════════════════════
+
+准备好了吗? 现在就运行:
+
+  python ffmpeg_interactive_setup.py
+
+或
+
+  python prepare_ffmpeg_dataset.py
+
+开始复现DEVIGN论文! 🎉

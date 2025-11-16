@@ -1,0 +1,3513 @@
+id,name,file,function,target
+1,getopt,compat\getopt.c,"
+static int getopt(int argc, char *argv[], const char *opts)
+{",0
+2,strtod,compat\strtod.c,"
+double strtod(const char *, char **);
+
+double avpriv_strtod(const char *nptr, char **endptr)
+{",0
+3,print_usage,doc\print_options.c,"
+static void print_usage(void)
+{",0
+4,print_option,doc\print_options.c,"
+static void print_option(const AVOption *opts, const AVOption *o, int per_stream)
+{",0
+5,show_opts,doc\print_options.c,"
+static void show_opts(const AVOption *opts, int per_stream)
+{",0
+6,show_format_opts,doc\print_options.c,"
+static void show_format_opts(void)
+{",0
+7,show_codec_opts,doc\print_options.c,"
+static void show_codec_opts(void)
+{",0
+8,main,doc\print_options.c,"
+int main(int argc, char **argv)
+{",0
+9,main,ffbuild\bin2c.c,"
+int main(int argc, char **argv)
+{",0
+10,uninit_opts,fftools\cmdutils.c,"
+void uninit_opts(void)
+{",0
+11,log_callback_help,fftools\cmdutils.c,"
+void log_callback_help(void *ptr, int level, const char *fmt, va_list vl)
+{",0
+12,init_dynload,fftools\cmdutils.c,"
+void init_dynload(void)
+{",0
+13,parse_number,fftools\cmdutils.c,"
+int parse_number(const char *context, const char *numstr, enum OptionType type,
+                 double min, double max, double *dst)
+{",0
+14,show_help_options,fftools\cmdutils.c,"
+void show_help_options(const OptionDef *options, const char *msg, int req_flags,
+                       int rej_flags)
+{",0
+15,show_help_children,fftools\cmdutils.c,"
+void show_help_children(const AVClass *class, int flags)
+{",0
+16,prepare_app_arguments,fftools\cmdutils.c,"
+static void prepare_app_arguments(int *argc_ptr, char ***argv_ptr)
+{",0
+17,prepare_app_arguments,fftools\cmdutils.c,"
+static inline void prepare_app_arguments(int *argc_ptr, char ***argv_ptr)
+{",0
+18,opt_has_arg,fftools\cmdutils.c,"
+static int opt_has_arg(const OptionDef *o)
+{",0
+19,write_option,fftools\cmdutils.c,"
+static int write_option(void *optctx, const OptionDef *po, const char *opt,
+                        const char *arg, const OptionDef *defs)
+{",0
+20,parse_option,fftools\cmdutils.c,"
+int parse_option(void *optctx, const char *opt, const char *arg,
+                 const OptionDef *options)
+{",0
+21,parse_options,fftools\cmdutils.c,"
+int parse_options(void *optctx, int argc, char **argv, const OptionDef *options,
+                  int (*parse_arg_function)(void *, const char*))
+{",0
+22,parse_optgroup,fftools\cmdutils.c,"
+int parse_optgroup(void *optctx, OptionGroup *g, const OptionDef *defs)
+{",0
+23,locate_option,fftools\cmdutils.c,"
+int locate_option(int argc, char **argv, const OptionDef *options,
+                  const char *optname)
+{",0
+24,dump_argument,fftools\cmdutils.c,"
+static void dump_argument(FILE *report_file, const char *a)
+{",0
+25,check_options,fftools\cmdutils.c,"
+static void check_options(const OptionDef *po)
+{",0
+26,parse_loglevel,fftools\cmdutils.c,"
+void parse_loglevel(int argc, char **argv, const OptionDef *options)
+{",0
+27,opt_default,fftools\cmdutils.c,"
+int opt_default(void *optctx, const char *opt, const char *arg)
+{",0
+28,match_group_separator,fftools\cmdutils.c,"
+static int match_group_separator(const OptionGroupDef *groups, int nb_groups,
+                                 const char *opt)
+{",0
+29,finish_group,fftools\cmdutils.c,"
+static int finish_group(OptionParseContext *octx, int group_idx,
+                        const char *arg)
+{",0
+30,add_opt,fftools\cmdutils.c,"
+static int add_opt(OptionParseContext *octx, const OptionDef *opt,
+                   const char *key, const char *val)
+{",0
+31,init_parse_context,fftools\cmdutils.c,"
+static int init_parse_context(OptionParseContext *octx,
+                              const OptionGroupDef *groups, int nb_groups)
+{",0
+32,uninit_parse_context,fftools\cmdutils.c,"
+void uninit_parse_context(OptionParseContext *octx)
+{",0
+33,split_commandline,fftools\cmdutils.c,"
+int split_commandline(OptionParseContext *octx, int argc, char *argv[],
+                      const OptionDef *options,
+                      const OptionGroupDef *groups, int nb_groups)
+{",0
+34,read_yesno,fftools\cmdutils.c,"
+int read_yesno(void)
+{",0
+35,cmdutils_isalnum,fftools\cmdutils.c,"
+int cmdutils_isalnum(char c)
+{",0
+36,stream_specifier_uninit,fftools\cmdutils.c,"
+void stream_specifier_uninit(StreamSpecifier *ss)
+{",0
+37,stream_specifier_parse,fftools\cmdutils.c,"
+int stream_specifier_parse(StreamSpecifier *ss, const char *spec,
+                           int allow_remainder, void *logctx)
+{",0
+38,stream_specifier_match,fftools\cmdutils.c,"
+unsigned stream_specifier_match(const StreamSpecifier *ss,
+                                const AVFormatContext *s, const AVStream *st,
+                                void *logctx)
+{",0
+39,check_stream_specifier,fftools\cmdutils.c,"
+int check_stream_specifier(AVFormatContext *s, AVStream *st, const char *spec)
+{",0
+40,stream_group_specifier_match,fftools\cmdutils.c,"
+unsigned stream_group_specifier_match(const StreamSpecifier *ss,
+                                      const AVFormatContext *s, const AVStreamGroup *stg,
+                                      void *logctx)
+{",0
+41,filter_codec_opts,fftools\cmdutils.c,"
+int filter_codec_opts(const AVDictionary *opts, enum AVCodecID codec_id,
+                      AVFormatContext *s, AVStream *st, const AVCodec *codec,
+                      AVDictionary **dst, AVDictionary **opts_used)
+{",0
+42,setup_find_stream_info_opts,fftools\cmdutils.c,"
+int setup_find_stream_info_opts(AVFormatContext *s,
+                                AVDictionary *local_codec_opts,
+                                AVDictionary ***dst)
+{",0
+43,grow_array,fftools\cmdutils.c,"
+int grow_array(void **array, int elem_size, int *size, int new_size)
+{",0
+44,get_rotation,fftools\cmdutils.c,"
+double get_rotation(const int32_t *displaymatrix)
+{",0
+45,remove_avoptions,fftools\cmdutils.c,"
+void remove_avoptions(AVDictionary **a, AVDictionary *b)
+{",0
+46,check_avoptions,fftools\cmdutils.c,"
+int check_avoptions(AVDictionary *m)
+{",0
+47,get_benchmark_time_stamps,fftools\ffmpeg.c,"
+static BenchmarkTimeStamps get_benchmark_time_stamps(void);
+static int64_t getmaxrss(void);
+
+atomic_uint nb_output_dumped = 0;
+
+static BenchmarkTimeStamps current_time;
+AVIOContext *progress_avio = NULL;
+
+InputFile   **input_files   = NULL;
+int        nb_input_files   = 0;
+
+OutputFile   **output_files   = NULL;
+int         nb_output_files   = 0;
+
+FilterGraph **filtergraphs;
+int        nb_filtergraphs;
+
+Decoder     **decoders;
+int        nb_decoders;
+
+#if HAVE_TERMIOS_H
+
+/* init terminal so that",1
+48,term_exit,fftools\ffmpeg.c,"
+void term_exit(void)
+{",1
+49,sigterm_handler,fftools\ffmpeg.c,"
+static void
+sigterm_handler(int sig)
+{",1
+50,term_init,fftools\ffmpeg.c,"
+void term_init(void)
+{",1
+51,read_key,fftools\ffmpeg.c,"
+static int read_key(void)
+{",1
+52,decode_interrupt_cb,fftools\ffmpeg.c,"
+static int decode_interrupt_cb(void *ctx)
+{",1
+53,ffmpeg_cleanup,fftools\ffmpeg.c,"
+static void ffmpeg_cleanup(int ret)
+{",1
+54,frame_data_free,fftools\ffmpeg.c,"
+static void frame_data_free(void *opaque, uint8_t *data)
+{",1
+55,frame_data_ensure,fftools\ffmpeg.c,"
+static int frame_data_ensure(AVBufferRef **dst, int writable)
+{",1
+56,check_avoptions_used,fftools\ffmpeg.c,"
+int check_avoptions_used(const AVDictionary *opts, const AVDictionary *opts_used,
+                         void *logctx, int decode)
+{",1
+57,update_benchmark,fftools\ffmpeg.c,"
+void update_benchmark(const char *fmt, ...)
+{",1
+58,print_report,fftools\ffmpeg.c,"
+static void print_report(int is_last_report, int64_t timer_start, int64_t cur_time, int64_t pts)
+{",1
+59,print_stream_maps,fftools\ffmpeg.c,"
+static void print_stream_maps(void)
+{",1
+60,set_tty_echo,fftools\ffmpeg.c,"
+static void set_tty_echo(int on)
+{",1
+61,check_keyboard_interaction,fftools\ffmpeg.c,"
+static int check_keyboard_interaction(int64_t cur_time)
+{",1
+62,transcode,fftools\ffmpeg.c,"
+static int transcode(Scheduler *sch)
+{",1
+63,get_benchmark_time_stamps,fftools\ffmpeg.c,"
+static BenchmarkTimeStamps get_benchmark_time_stamps(void)
+{",1
+64,getmaxrss,fftools\ffmpeg.c,"
+static int64_t getmaxrss(void)
+{",1
+65,main,fftools\ffmpeg.c,"
+int main(int argc, char **argv)
+{",1
+66,dec_free,fftools\ffmpeg_dec.c,"
+void dec_free(Decoder **pdec)
+{",1
+67,decoder_thread,fftools\ffmpeg_dec.c,"
+static int decoder_thread(void *arg);
+
+static int dec_alloc(DecoderPriv **pdec, Scheduler *sch, int send_end_ts)
+{",1
+68,audio_samplerate_update,fftools\ffmpeg_dec.c,"
+static AVRational audio_samplerate_update(DecoderPriv *dp,
+                                          const AVFrame *frame)
+{",1
+69,audio_ts_process,fftools\ffmpeg_dec.c,"
+static void audio_ts_process(DecoderPriv *dp, AVFrame *frame)
+{",1
+70,video_duration_estimate,fftools\ffmpeg_dec.c,"
+static int64_t video_duration_estimate(const DecoderPriv *dp, const AVFrame *frame)
+{",1
+71,hwaccel_retrieve_data,fftools\ffmpeg_dec.c,"
+static int hwaccel_retrieve_data(AVCodecContext *avctx, AVFrame *input)
+{",1
+72,video_frame_process,fftools\ffmpeg_dec.c,"
+static int video_frame_process(DecoderPriv *dp, AVFrame *frame,
+                               unsigned *outputs_mask)
+{",1
+73,copy_av_subtitle,fftools\ffmpeg_dec.c,"
+static int copy_av_subtitle(AVSubtitle *dst, const AVSubtitle *src)
+{",1
+74,subtitle_free,fftools\ffmpeg_dec.c,"
+static void subtitle_free(void *opaque, uint8_t *data)
+{",1
+75,subtitle_wrap_frame,fftools\ffmpeg_dec.c,"
+static int subtitle_wrap_frame(AVFrame *frame, AVSubtitle *subtitle, int copy)
+{",1
+76,process_subtitle,fftools\ffmpeg_dec.c,"
+static int process_subtitle(DecoderPriv *dp, AVFrame *frame)
+{",1
+77,fix_sub_duration_heartbeat,fftools\ffmpeg_dec.c,"
+static int fix_sub_duration_heartbeat(DecoderPriv *dp, int64_t signal_pts)
+{",1
+78,transcode_subtitles,fftools\ffmpeg_dec.c,"
+static int transcode_subtitles(DecoderPriv *dp, const AVPacket *pkt,
+                               AVFrame *frame)
+{",1
+79,packet_decode,fftools\ffmpeg_dec.c,"
+static int packet_decode(DecoderPriv *dp, AVPacket *pkt, AVFrame *frame)
+{",1
+80,dec_open,fftools\ffmpeg_dec.c,"
+static int dec_open(DecoderPriv *dp, AVDictionary **dec_opts,
+                    const DecoderOpts *o, AVFrame *param_out);
+
+static int dec_standalone_open(DecoderPriv *dp, const AVPacket *pkt)
+{",1
+81,dec_thread_set_name,fftools\ffmpeg_dec.c,"
+static void dec_thread_set_name(const DecoderPriv *dp)
+{",1
+82,dec_thread_uninit,fftools\ffmpeg_dec.c,"
+static void dec_thread_uninit(DecThreadContext *dt)
+{",1
+83,dec_thread_init,fftools\ffmpeg_dec.c,"
+static int dec_thread_init(DecThreadContext *dt)
+{",1
+84,decoder_thread,fftools\ffmpeg_dec.c,"
+static int decoder_thread(void *arg)
+{",1
+85,dec_request_view,fftools\ffmpeg_dec.c,"
+int dec_request_view(Decoder *d, const ViewSpecifier *vs,
+                     SchedulerNode *src)
+{",1
+86,multiview_setup,fftools\ffmpeg_dec.c,"
+static int multiview_setup(DecoderPriv *dp, AVCodecContext *dec_ctx)
+{",1
+87,multiview_check_manual,fftools\ffmpeg_dec.c,"
+static void multiview_check_manual(DecoderPriv *dp, const AVDictionary *dec_opts)
+{",1
+88,get_buffer,fftools\ffmpeg_dec.c,"
+static int get_buffer(AVCodecContext *dec_ctx, AVFrame *frame, int flags)
+{",1
+89,hw_device_setup_for_decode,fftools\ffmpeg_dec.c,"
+static int hw_device_setup_for_decode(DecoderPriv *dp,
+                                      const AVCodec *codec,
+                                      const char *hwaccel_device)
+{",1
+90,dec_open,fftools\ffmpeg_dec.c,"
+static int dec_open(DecoderPriv *dp, AVDictionary **dec_opts,
+                    const DecoderOpts *o, AVFrame *param_out)
+{",1
+91,dec_init,fftools\ffmpeg_dec.c,"
+int dec_init(Decoder **pdec, Scheduler *sch,
+             AVDictionary **dec_opts, const DecoderOpts *o,
+             AVFrame *param_out)
+{",1
+92,dec_create,fftools\ffmpeg_dec.c,"
+int dec_create(const OptionsContext *o, const char *arg, Scheduler *sch)
+{",1
+93,dec_filter_add,fftools\ffmpeg_dec.c,"
+int dec_filter_add(Decoder *d, InputFilter *ifilter, InputFilterOptions *opts,
+                   const ViewSpecifier *vs, SchedulerNode *src)
+{",1
+94,report_new_stream,fftools\ffmpeg_demux.c,"
+static void report_new_stream(Demuxer *d, const AVPacket *pkt)
+{",1
+95,seek_to_start,fftools\ffmpeg_demux.c,"
+static int seek_to_start(Demuxer *d, Timestamp end_pts)
+{",1
+96,ts_discontinuity_detect,fftools\ffmpeg_demux.c,"
+static void ts_discontinuity_detect(Demuxer *d, InputStream *ist,
+                                    AVPacket *pkt)
+{",1
+97,ts_discontinuity_process,fftools\ffmpeg_demux.c,"
+static void ts_discontinuity_process(Demuxer *d, InputStream *ist,
+                                     AVPacket *pkt)
+{",1
+98,ist_dts_update,fftools\ffmpeg_demux.c,"
+static int ist_dts_update(DemuxStream *ds, AVPacket *pkt, FrameData *fd)
+{",1
+99,ts_fixup,fftools\ffmpeg_demux.c,"
+static int ts_fixup(Demuxer *d, AVPacket *pkt, FrameData *fd)
+{",1
+100,input_packet_process,fftools\ffmpeg_demux.c,"
+static int input_packet_process(Demuxer *d, AVPacket *pkt, unsigned *send_flags)
+{",1
+101,readrate_sleep,fftools\ffmpeg_demux.c,"
+static void readrate_sleep(Demuxer *d)
+{",1
+102,do_send,fftools\ffmpeg_demux.c,"
+static int do_send(Demuxer *d, DemuxStream *ds, AVPacket *pkt, unsigned flags,
+                   const char *pkt_desc)
+{",1
+103,demux_send,fftools\ffmpeg_demux.c,"
+static int demux_send(Demuxer *d, DemuxThreadContext *dt, DemuxStream *ds,
+                      AVPacket *pkt, unsigned flags)
+{",1
+104,demux_bsf_flush,fftools\ffmpeg_demux.c,"
+static int demux_bsf_flush(Demuxer *d, DemuxThreadContext *dt)
+{",1
+105,discard_unused_programs,fftools\ffmpeg_demux.c,"
+static void discard_unused_programs(InputFile *ifile)
+{",1
+106,thread_set_name,fftools\ffmpeg_demux.c,"
+static void thread_set_name(InputFile *f)
+{",1
+107,demux_thread_uninit,fftools\ffmpeg_demux.c,"
+static void demux_thread_uninit(DemuxThreadContext *dt)
+{",1
+108,demux_thread_init,fftools\ffmpeg_demux.c,"
+static int demux_thread_init(DemuxThreadContext *dt)
+{",1
+109,input_thread,fftools\ffmpeg_demux.c,"
+static int input_thread(void *arg)
+{",1
+110,demux_final_stats,fftools\ffmpeg_demux.c,"
+static void demux_final_stats(Demuxer *d)
+{",1
+111,ist_free,fftools\ffmpeg_demux.c,"
+static void ist_free(InputStream **pist)
+{",1
+112,istg_free,fftools\ffmpeg_demux.c,"
+static void istg_free(InputStreamGroup **pistg)
+{",1
+113,ifile_close,fftools\ffmpeg_demux.c,"
+void ifile_close(InputFile **pf)
+{",1
+114,ist_use,fftools\ffmpeg_demux.c,"
+int ist_use(InputStream *ist, int decoding_needed,
+            const ViewSpecifier *vs, SchedulerNode *src)
+{",1
+115,ist_filter_add,fftools\ffmpeg_demux.c,"
+int ist_filter_add(InputStream *ist, InputFilter *ifilter, int is_simple,
+                   const ViewSpecifier *vs, InputFilterOptions *opts,
+                   SchedulerNode *src)
+{",1
+116,choose_decoder,fftools\ffmpeg_demux.c,"
+static int choose_decoder(const OptionsContext *o, void *logctx,
+                          AVFormatContext *s, AVStream *st,
+                          enum HWAccelID hwaccel_id, enum AVHWDeviceType hwaccel_device_type,
+                          const AVCodec **pcodec)
+
+{",1
+117,guess_input_channel_layout,fftools\ffmpeg_demux.c,"
+static int guess_input_channel_layout(InputStream *ist, AVCodecParameters *par,
+                                      int guess_layout_max)
+{",1
+118,add_display_matrix_to_stream,fftools\ffmpeg_demux.c,"
+static int add_display_matrix_to_stream(const OptionsContext *o,
+                                        AVFormatContext *ctx, InputStream *ist)
+{",1
+119,ist_add,fftools\ffmpeg_demux.c,"
+static int ist_add(const OptionsContext *o, Demuxer *d, AVStream *st, AVDictionary **opts_used)
+{",1
+120,istg_parse_tile_grid,fftools\ffmpeg_demux.c,"
+static int istg_parse_tile_grid(const OptionsContext *o, Demuxer *d, InputStreamGroup *istg)
+{",1
+121,istg_add,fftools\ffmpeg_demux.c,"
+static int istg_add(const OptionsContext *o, Demuxer *d, AVStreamGroup *stg)
+{",1
+122,dump_attachment,fftools\ffmpeg_demux.c,"
+static int dump_attachment(InputStream *ist, const char *filename)
+{",1
+123,ifile_open,fftools\ffmpeg_demux.c,"
+int ifile_open(const OptionsContext *o, const char *filename, Scheduler *sch)
+{",1
+124,enc_free,fftools\ffmpeg_enc.c,"
+void enc_free(Encoder **penc)
+{",1
+125,enc_alloc,fftools\ffmpeg_enc.c,"
+int enc_alloc(Encoder **penc, const AVCodec *codec,
+              Scheduler *sch, unsigned sch_idx, void *log_parent)
+{",1
+126,hw_device_setup_for_encode,fftools\ffmpeg_enc.c,"
+static int hw_device_setup_for_encode(Encoder *e, AVCodecContext *enc_ctx,
+                                      AVBufferRef *frames_ref)
+{",1
+127,enc_open,fftools\ffmpeg_enc.c,"
+int enc_open(void *opaque, const AVFrame *frame)
+{",1
+128,check_recording_time,fftools\ffmpeg_enc.c,"
+static int check_recording_time(OutputStream *ost, int64_t ts, AVRational tb)
+{",1
+129,do_subtitle_out,fftools\ffmpeg_enc.c,"
+static int do_subtitle_out(OutputFile *of, OutputStream *ost, const AVSubtitle *sub,
+                           AVPacket *pkt)
+{",1
+130,enc_stats_write,fftools\ffmpeg_enc.c,"
+void enc_stats_write(OutputStream *ost, EncStats *es,
+                     const AVFrame *frame, const AVPacket *pkt,
+                     uint64_t frame_num)
+{",1
+131,psnr,fftools\ffmpeg_enc.c,"
+static inline double psnr(double d)
+{",1
+132,update_video_stats,fftools\ffmpeg_enc.c,"
+static int update_video_stats(OutputStream *ost, const AVPacket *pkt, int write_vstats)
+{",1
+133,encode_frame,fftools\ffmpeg_enc.c,"
+static int encode_frame(OutputFile *of, OutputStream *ost, AVFrame *frame,
+                        AVPacket *pkt)
+{",1
+134,frame_encode,fftools\ffmpeg_enc.c,"
+static int frame_encode(OutputStream *ost, AVFrame *frame, AVPacket *pkt)
+{",1
+135,enc_thread_set_name,fftools\ffmpeg_enc.c,"
+static void enc_thread_set_name(const OutputStream *ost)
+{",1
+136,enc_thread_uninit,fftools\ffmpeg_enc.c,"
+static void enc_thread_uninit(EncoderThread *et)
+{",1
+137,enc_thread_init,fftools\ffmpeg_enc.c,"
+static int enc_thread_init(EncoderThread *et)
+{",1
+138,encoder_thread,fftools\ffmpeg_enc.c,"
+int encoder_thread(void *arg)
+{",1
+139,enc_loopback,fftools\ffmpeg_enc.c,"
+int enc_loopback(Encoder *enc)
+{",1
+140,filter_command_free,fftools\ffmpeg_filter.c,"
+static void filter_command_free(void *opaque, uint8_t *data)
+{",1
+141,sub2video_get_blank_frame,fftools\ffmpeg_filter.c,"
+static int sub2video_get_blank_frame(InputFilterPriv *ifp)
+{",1
+142,sub2video_copy_rect,fftools\ffmpeg_filter.c,"
+static void sub2video_copy_rect(uint8_t *dst, int dst_linesize, int w, int h,
+                                AVSubtitleRect *r)
+{",1
+143,sub2video_push_ref,fftools\ffmpeg_filter.c,"
+static void sub2video_push_ref(InputFilterPriv *ifp, int64_t pts)
+{",1
+144,sub2video_update,fftools\ffmpeg_filter.c,"
+static void sub2video_update(InputFilterPriv *ifp, int64_t heartbeat_pts,
+                             const AVSubtitle *sub)
+{",1
+145,choose_channel_layouts,fftools\ffmpeg_filter.c,"
+static void choose_channel_layouts(OutputFilterPriv *ofp, AVBPrint *bprint)
+{",1
+146,read_binary,fftools\ffmpeg_filter.c,"
+static int read_binary(void *logctx, const char *path,
+                       uint8_t **data, int *len)
+{",1
+147,filter_opt_apply,fftools\ffmpeg_filter.c,"
+static int filter_opt_apply(void *logctx, AVFilterContext *f,
+                            const char *key, const char *val)
+{",1
+148,graph_opts_apply,fftools\ffmpeg_filter.c,"
+static int graph_opts_apply(void *logctx, AVFilterGraphSegment *seg)
+{",1
+149,graph_parse,fftools\ffmpeg_filter.c,"
+static int graph_parse(void *logctx,
+                       AVFilterGraph *graph, const char *desc,
+                       AVFilterInOut **inputs, AVFilterInOut **outputs,
+                       AVBufferRef *hw_device)
+{",1
+150,ifilter_has_all_input_formats,fftools\ffmpeg_filter.c,"
+static int ifilter_has_all_input_formats(FilterGraph *fg)
+{",1
+151,filter_thread,fftools\ffmpeg_filter.c,"
+static int filter_thread(void *arg);
+
+static char *describe_filter_link(FilterGraph *fg, AVFilterInOut *inout, int in)
+{",1
+152,ifilter_bind_ist,fftools\ffmpeg_filter.c,"
+static int ifilter_bind_ist(InputFilter *ifilter, InputStream *ist,
+                            const ViewSpecifier *vs)
+{",1
+153,ifilter_bind_dec,fftools\ffmpeg_filter.c,"
+static int ifilter_bind_dec(InputFilterPriv *ifp, Decoder *dec,
+                            const ViewSpecifier *vs)
+{",1
+154,set_channel_layout,fftools\ffmpeg_filter.c,"
+static int set_channel_layout(OutputFilterPriv *f, const AVChannelLayout *layouts_allowed,
+                              const AVChannelLayout *layout_requested)
+{",1
+155,ofilter_bind_enc,fftools\ffmpeg_filter.c,"
+int ofilter_bind_enc(OutputFilter *ofilter, unsigned sched_idx_enc,
+                     const OutputFilterOptions *opts)
+{",1
+156,ofilter_bind_ifilter,fftools\ffmpeg_filter.c,"
+static int ofilter_bind_ifilter(OutputFilter *ofilter, InputFilterPriv *ifp,
+                                const OutputFilterOptions *opts)
+{",1
+157,ifilter_bind_fg,fftools\ffmpeg_filter.c,"
+static int ifilter_bind_fg(InputFilterPriv *ifp, FilterGraph *fg_src, int out_idx)
+{",1
+158,fg_free,fftools\ffmpeg_filter.c,"
+void fg_free(FilterGraph **pfg)
+{",1
+159,fg_create,fftools\ffmpeg_filter.c,"
+int fg_create(FilterGraph **pfg, char **graph_desc, Scheduler *sch,
+              const OutputFilterOptions *opts)
+{",1
+160,fg_create_simple,fftools\ffmpeg_filter.c,"
+int fg_create_simple(FilterGraph **pfg,
+                     InputStream *ist,
+                     char **graph_desc,
+                     Scheduler *sch, unsigned sched_idx_enc,
+                     const OutputFilterOptions *opts)
+{",1
+161,fg_complex_bind_input,fftools\ffmpeg_filter.c,"
+static int fg_complex_bind_input(FilterGraph *fg, InputFilter *ifilter, int commit)
+{",1
+162,bind_inputs,fftools\ffmpeg_filter.c,"
+static int bind_inputs(FilterGraph *fg, int commit)
+{",1
+163,fg_finalise_bindings,fftools\ffmpeg_filter.c,"
+int fg_finalise_bindings(void)
+{",1
+164,insert_trim,fftools\ffmpeg_filter.c,"
+static int insert_trim(void *logctx, int64_t start_time, int64_t duration,
+                       AVFilterContext **last_filter, int *pad_idx,
+                       const char *filter_name)
+{",1
+165,insert_filter,fftools\ffmpeg_filter.c,"
+static int insert_filter(AVFilterContext **last_filter, int *pad_idx,
+                         const char *filter_name, const char *args)
+{",1
+166,configure_output_video_filter,fftools\ffmpeg_filter.c,"
+static int configure_output_video_filter(FilterGraphPriv *fgp, AVFilterGraph *graph,
+                                         OutputFilter *ofilter, AVFilterInOut *out)
+{",1
+167,configure_output_audio_filter,fftools\ffmpeg_filter.c,"
+static int configure_output_audio_filter(FilterGraphPriv *fgp, AVFilterGraph *graph,
+                                         OutputFilter *ofilter, AVFilterInOut *out)
+{",1
+168,configure_output_filter,fftools\ffmpeg_filter.c,"
+static int configure_output_filter(FilterGraphPriv *fgp, AVFilterGraph *graph,
+                                   OutputFilter *ofilter, AVFilterInOut *out)
+{",1
+169,sub2video_prepare,fftools\ffmpeg_filter.c,"
+static void sub2video_prepare(InputFilterPriv *ifp)
+{",1
+170,configure_input_video_filter,fftools\ffmpeg_filter.c,"
+static int configure_input_video_filter(FilterGraph *fg, AVFilterGraph *graph,
+                                        InputFilter *ifilter, AVFilterInOut *in)
+{",1
+171,configure_input_audio_filter,fftools\ffmpeg_filter.c,"
+static int configure_input_audio_filter(FilterGraph *fg, AVFilterGraph *graph,
+                                        InputFilter *ifilter, AVFilterInOut *in)
+{",1
+172,configure_input_filter,fftools\ffmpeg_filter.c,"
+static int configure_input_filter(FilterGraph *fg, AVFilterGraph *graph,
+                                  InputFilter *ifilter, AVFilterInOut *in)
+{",1
+173,cleanup_filtergraph,fftools\ffmpeg_filter.c,"
+static void cleanup_filtergraph(FilterGraph *fg, FilterGraphThread *fgt)
+{",1
+174,filter_is_buffersrc,fftools\ffmpeg_filter.c,"
+static int filter_is_buffersrc(const AVFilterContext *f)
+{",1
+175,graph_is_meta,fftools\ffmpeg_filter.c,"
+static int graph_is_meta(AVFilterGraph *graph)
+{",1
+176,sub2video_frame,fftools\ffmpeg_filter.c,"
+static int sub2video_frame(InputFilter *ifilter, AVFrame *frame, int buffer);
+
+static int configure_filtergraph(FilterGraph *fg, FilterGraphThread *fgt)
+{",1
+177,ifilter_parameters_from_frame,fftools\ffmpeg_filter.c,"
+static int ifilter_parameters_from_frame(InputFilter *ifilter, const AVFrame *frame)
+{",1
+178,ifilter_parameters_from_ofilter,fftools\ffmpeg_filter.c,"
+static int ifilter_parameters_from_ofilter(InputFilter *ifilter, OutputFilter *ofilter)
+{",1
+179,filtergraph_is_simple,fftools\ffmpeg_filter.c,"
+int filtergraph_is_simple(const FilterGraph *fg)
+{",1
+180,send_command,fftools\ffmpeg_filter.c,"
+static void send_command(FilterGraph *fg, AVFilterGraph *graph,
+                         double time, const char *target,
+                         const char *command, const char *arg, int all_filters)
+{",1
+181,choose_input,fftools\ffmpeg_filter.c,"
+static int choose_input(const FilterGraph *fg, const FilterGraphThread *fgt)
+{",1
+182,choose_out_timebase,fftools\ffmpeg_filter.c,"
+static int choose_out_timebase(OutputFilterPriv *ofp, AVFrame *frame)
+{",1
+183,adjust_frame_pts_to_encoder_tb,fftools\ffmpeg_filter.c,"
+static double adjust_frame_pts_to_encoder_tb(void *logctx, AVFrame *frame,
+                                             AVRational tb_dst, int64_t start_time)
+{",1
+184,video_sync_process,fftools\ffmpeg_filter.c,"
+static void video_sync_process(OutputFilterPriv *ofp, AVFrame *frame,
+                               int64_t *nb_frames, int64_t *nb_frames_prev)
+{",1
+185,close_output,fftools\ffmpeg_filter.c,"
+static int close_output(OutputFilterPriv *ofp, FilterGraphThread *fgt)
+{",1
+186,fg_output_frame,fftools\ffmpeg_filter.c,"
+static int fg_output_frame(OutputFilterPriv *ofp, FilterGraphThread *fgt,
+                           AVFrame *frame)
+{",1
+187,fg_output_step,fftools\ffmpeg_filter.c,"
+static int fg_output_step(OutputFilterPriv *ofp, FilterGraphThread *fgt,
+                          AVFrame *frame)
+{",1
+188,read_frames,fftools\ffmpeg_filter.c,"
+static int read_frames(FilterGraph *fg, FilterGraphThread *fgt,
+                       AVFrame *frame)
+{",1
+189,sub2video_heartbeat,fftools\ffmpeg_filter.c,"
+static void sub2video_heartbeat(InputFilter *ifilter, int64_t pts, AVRational tb)
+{",1
+190,sub2video_frame,fftools\ffmpeg_filter.c,"
+static int sub2video_frame(InputFilter *ifilter, AVFrame *frame, int buffer)
+{",1
+191,send_eof,fftools\ffmpeg_filter.c,"
+static int send_eof(FilterGraphThread *fgt, InputFilter *ifilter,
+                    int64_t pts, AVRational tb)
+{",1
+192,send_frame,fftools\ffmpeg_filter.c,"
+static int send_frame(FilterGraph *fg, FilterGraphThread *fgt,
+                      InputFilter *ifilter, AVFrame *frame)
+{",1
+193,fg_thread_set_name,fftools\ffmpeg_filter.c,"
+static void fg_thread_set_name(const FilterGraph *fg)
+{",1
+194,fg_thread_uninit,fftools\ffmpeg_filter.c,"
+static void fg_thread_uninit(FilterGraphThread *fgt)
+{",1
+195,fg_thread_init,fftools\ffmpeg_filter.c,"
+static int fg_thread_init(FilterGraphThread *fgt, const FilterGraph *fg)
+{",1
+196,filter_thread,fftools\ffmpeg_filter.c,"
+static int filter_thread(void *arg)
+{",1
+197,fg_send_command,fftools\ffmpeg_filter.c,"
+void fg_send_command(FilterGraph *fg, double time, const char *target,
+                     const char *command, const char *arg, int all_filters)
+{",1
+198,hw_device_init_from_string,fftools\ffmpeg_hw.c,"
+int hw_device_init_from_string(const char *arg, HWDevice **dev_out)
+{",0
+199,hw_device_init_from_type,fftools\ffmpeg_hw.c,"
+int hw_device_init_from_type(enum AVHWDeviceType type,
+                             const char *device,
+                             HWDevice **dev_out)
+{",0
+200,hw_device_free_all,fftools\ffmpeg_hw.c,"
+void hw_device_free_all(void)
+{",0
+201,filesize,fftools\ffmpeg_mux.c,"
+static int64_t filesize(AVIOContext *pb)
+{",1
+202,mux_log_debug_ts,fftools\ffmpeg_mux.c,"
+static void mux_log_debug_ts(OutputStream *ost, const AVPacket *pkt)
+{",1
+203,mux_fixup_ts,fftools\ffmpeg_mux.c,"
+static int mux_fixup_ts(Muxer *mux, MuxStream *ms, AVPacket *pkt)
+{",1
+204,write_packet,fftools\ffmpeg_mux.c,"
+static int write_packet(Muxer *mux, OutputStream *ost, AVPacket *pkt)
+{",1
+205,sync_queue_process,fftools\ffmpeg_mux.c,"
+static int sync_queue_process(Muxer *mux, MuxStream *ms, AVPacket *pkt, int *stream_eof)
+{",1
+206,of_streamcopy,fftools\ffmpeg_mux.c,"
+static int of_streamcopy(OutputFile *of, OutputStream *ost, AVPacket *pkt);
+
+/* apply the output bitstream filters */
+static int mux_packet_filter(Muxer *mux, MuxThreadContext *mt,
+                             OutputStream *ost, AVPacket *pkt, int *stream_eof)
+{",1
+207,thread_set_name,fftools\ffmpeg_mux.c,"
+static void thread_set_name(Muxer *mux)
+{",1
+208,mux_thread_uninit,fftools\ffmpeg_mux.c,"
+static void mux_thread_uninit(MuxThreadContext *mt)
+{",1
+209,mux_thread_init,fftools\ffmpeg_mux.c,"
+static int mux_thread_init(MuxThreadContext *mt)
+{",1
+210,muxer_thread,fftools\ffmpeg_mux.c,"
+int muxer_thread(void *arg)
+{",1
+211,of_streamcopy,fftools\ffmpeg_mux.c,"
+static int of_streamcopy(OutputFile *of, OutputStream *ost, AVPacket *pkt)
+{",1
+212,print_sdp,fftools\ffmpeg_mux.c,"
+int print_sdp(const char *filename);
+
+int print_sdp(const char *filename)
+{",1
+213,mux_check_init,fftools\ffmpeg_mux.c,"
+int mux_check_init(void *arg)
+{",1
+214,bsf_init,fftools\ffmpeg_mux.c,"
+static int bsf_init(MuxStream *ms)
+{",1
+215,of_stream_init,fftools\ffmpeg_mux.c,"
+int of_stream_init(OutputFile *of, OutputStream *ost,
+                   const AVCodecContext *enc_ctx)
+{",1
+216,check_written,fftools\ffmpeg_mux.c,"
+static int check_written(OutputFile *of)
+{",1
+217,mux_final_stats,fftools\ffmpeg_mux.c,"
+static void mux_final_stats(Muxer *mux)
+{",1
+218,of_write_trailer,fftools\ffmpeg_mux.c,"
+int of_write_trailer(OutputFile *of)
+{",1
+219,enc_stats_uninit,fftools\ffmpeg_mux.c,"
+static void enc_stats_uninit(EncStats *es)
+{",1
+220,ost_free,fftools\ffmpeg_mux.c,"
+static void ost_free(OutputStream **post)
+{",1
+221,fc_close,fftools\ffmpeg_mux.c,"
+static void fc_close(AVFormatContext **pfc)
+{",1
+222,of_free,fftools\ffmpeg_mux.c,"
+void of_free(OutputFile **pof)
+{",1
+223,of_filesize,fftools\ffmpeg_mux.c,"
+int64_t of_filesize(OutputFile *of)
+{",1
+224,check_opt_bitexact,fftools\ffmpeg_mux_init.c,"
+static int check_opt_bitexact(void *ctx, const AVDictionary *opts,
+                              const char *opt_name, int flag)
+{",1
+225,choose_encoder,fftools\ffmpeg_mux_init.c,"
+static int choose_encoder(const OptionsContext *o, AVFormatContext *s,
+                          MuxStream *ms, const AVCodec **enc)
+{",1
+226,get_preset_file_2,fftools\ffmpeg_mux_init.c,"
+static int get_preset_file_2(const char *preset_name, const char *codec_name, AVIOContext **s)
+{",1
+227,enc_stats_get_file,fftools\ffmpeg_mux_init.c,"
+static int enc_stats_get_file(AVIOContext **io, const char *path)
+{",1
+228,of_enc_stats_close,fftools\ffmpeg_mux_init.c,"
+void of_enc_stats_close(void)
+{",1
+229,unescape,fftools\ffmpeg_mux_init.c,"
+static int unescape(char **pdst, size_t *dst_len,
+                    const char **pstr, char delim)
+{",1
+230,enc_stats_init,fftools\ffmpeg_mux_init.c,"
+static int enc_stats_init(OutputStream *ost, EncStats *es, int pre,
+                          const char *path, const char *fmt_spec)
+{",1
+231,ost_get_filters,fftools\ffmpeg_mux_init.c,"
+static int ost_get_filters(const OptionsContext *o, AVFormatContext *oc,
+                           OutputStream *ost, char **dst)
+{",1
+232,parse_matrix_coeffs,fftools\ffmpeg_mux_init.c,"
+static int parse_matrix_coeffs(void *logctx, uint16_t *dest, const char *str)
+{",1
+233,fmt_in_list,fftools\ffmpeg_mux_init.c,"
+static int fmt_in_list(const int *formats, int format)
+{",1
+234,new_stream_video,fftools\ffmpeg_mux_init.c,"
+static int new_stream_video(Muxer *mux, const OptionsContext *o,
+                            OutputStream *ost, int *keep_pix_fmt,
+                            enum VideoSyncMethod *vsync_method)
+{",1
+235,new_stream_audio,fftools\ffmpeg_mux_init.c,"
+static int new_stream_audio(Muxer *mux, const OptionsContext *o,
+                            OutputStream *ost)
+{",1
+236,new_stream_subtitle,fftools\ffmpeg_mux_init.c,"
+static int new_stream_subtitle(Muxer *mux, const OptionsContext *o,
+                               OutputStream *ost)
+{",1
+237,ost_bind_filter,fftools\ffmpeg_mux_init.c,"
+static int
+ost_bind_filter(const Muxer *mux, MuxStream *ms, OutputFilter *ofilter,
+                const OptionsContext *o,
+                AVRational enc_tb, enum VideoSyncMethod vsync_method,
+                int keep_pix_fmt, int autoscale, int threads_manual,
+                const ViewSpecifier *vs,
+                SchedulerNode *src)
+{",1
+238,streamcopy_init,fftools\ffmpeg_mux_init.c,"
+static int streamcopy_init(const OptionsContext *o, const Muxer *mux,
+                           OutputStream *ost, AVDictionary **encoder_opts)
+{",1
+239,set_encoder_id,fftools\ffmpeg_mux_init.c,"
+static int set_encoder_id(OutputStream *ost, const AVCodec *codec)
+{",1
+240,ost_add,fftools\ffmpeg_mux_init.c,"
+static int ost_add(Muxer *mux, const OptionsContext *o, enum AVMediaType type,
+                   InputStream *ist, OutputFilter *ofilter, const ViewSpecifier *vs,
+                   OutputStream **post)
+{",1
+241,map_auto_video,fftools\ffmpeg_mux_init.c,"
+static int map_auto_video(Muxer *mux, const OptionsContext *o)
+{",1
+242,map_auto_audio,fftools\ffmpeg_mux_init.c,"
+static int map_auto_audio(Muxer *mux, const OptionsContext *o)
+{",1
+243,map_auto_subtitle,fftools\ffmpeg_mux_init.c,"
+static int map_auto_subtitle(Muxer *mux, const OptionsContext *o)
+{",1
+244,map_auto_data,fftools\ffmpeg_mux_init.c,"
+static int map_auto_data(Muxer *mux, const OptionsContext *o)
+{",1
+245,map_manual,fftools\ffmpeg_mux_init.c,"
+static int map_manual(Muxer *mux, const OptionsContext *o, const StreamMap *map)
+{",1
+246,of_add_attachments,fftools\ffmpeg_mux_init.c,"
+static int of_add_attachments(Muxer *mux, const OptionsContext *o)
+{",1
+247,create_streams,fftools\ffmpeg_mux_init.c,"
+static int create_streams(Muxer *mux, const OptionsContext *o)
+{",1
+248,setup_sync_queues,fftools\ffmpeg_mux_init.c,"
+static int setup_sync_queues(Muxer *mux, AVFormatContext *oc,
+                             int64_t buf_size_us, int shortest)
+{",1
+249,of_parse_iamf_audio_element_layers,fftools\ffmpeg_mux_init.c,"
+static int of_parse_iamf_audio_element_layers(Muxer *mux, AVStreamGroup *stg, char *ptr)
+{",1
+250,of_parse_iamf_submixes,fftools\ffmpeg_mux_init.c,"
+static int of_parse_iamf_submixes(Muxer *mux, AVStreamGroup *stg, char *ptr)
+{",1
+251,of_serialize_options,fftools\ffmpeg_mux_init.c,"
+static int of_serialize_options(Muxer *mux, void *obj, AVBPrint *bp)
+{",1
+252,get_stream_group_index_from_id,fftools\ffmpeg_mux_init.c,"
+static int64_t get_stream_group_index_from_id(Muxer *mux, int64_t id)
+{",1
+253,of_map_group,fftools\ffmpeg_mux_init.c,"
+static int of_map_group(Muxer *mux, AVDictionary **dict, AVBPrint *bp, const char *map)
+{",1
+254,of_parse_group_token,fftools\ffmpeg_mux_init.c,"
+static int of_parse_group_token(Muxer *mux, const char *token, char *ptr)
+{",1
+255,of_add_groups,fftools\ffmpeg_mux_init.c,"
+static int of_add_groups(Muxer *mux, const OptionsContext *o)
+{",1
+256,of_add_programs,fftools\ffmpeg_mux_init.c,"
+static int of_add_programs(Muxer *mux, const OptionsContext *o)
+{",1
+257,parse_meta_type,fftools\ffmpeg_mux_init.c,"
+static int parse_meta_type(void *logctx, const char *arg,
+                           char *type, int *index, const char **stream_spec)
+{",1
+258,of_add_metadata,fftools\ffmpeg_mux_init.c,"
+static int of_add_metadata(OutputFile *of, AVFormatContext *oc,
+                           const OptionsContext *o)
+{",1
+259,copy_chapters,fftools\ffmpeg_mux_init.c,"
+static int copy_chapters(InputFile *ifile, OutputFile *ofile, AVFormatContext *os,
+                         int copy_metadata)
+{",1
+260,copy_metadata,fftools\ffmpeg_mux_init.c,"
+static int copy_metadata(Muxer *mux, AVFormatContext *ic,
+                         const char *outspec, const char *inspec,
+                         int *metadata_global_manual, int *metadata_streams_manual,
+                         int *metadata_chapters_manual)
+{",1
+261,copy_meta,fftools\ffmpeg_mux_init.c,"
+static int copy_meta(Muxer *mux, const OptionsContext *o)
+{",1
+262,set_dispositions,fftools\ffmpeg_mux_init.c,"
+static int set_dispositions(Muxer *mux, const OptionsContext *o)
+{",1
+263,compare_int64,fftools\ffmpeg_mux_init.c,"
+static int compare_int64(const void *a, const void *b)
+{",1
+264,parse_forced_key_frames,fftools\ffmpeg_mux_init.c,"
+static int parse_forced_key_frames(void *log, KeyframeForceCtx *kf,
+                                   const Muxer *mux, const char *spec)
+{",1
+265,process_forced_keyframes,fftools\ffmpeg_mux_init.c,"
+static int process_forced_keyframes(Muxer *mux, const OptionsContext *o)
+{",1
+266,of_open,fftools\ffmpeg_mux_init.c,"
+int of_open(const OptionsContext *o, const char *filename, Scheduler *sch)
+{",1
+267,uninit_options,fftools\ffmpeg_opt.c,"
+static void uninit_options(OptionsContext *o)
+{",1
+268,init_options,fftools\ffmpeg_opt.c,"
+static void init_options(OptionsContext *o)
+{",1
+269,show_hwaccels,fftools\ffmpeg_opt.c,"
+static int show_hwaccels(void *optctx, const char *opt, const char *arg)
+{",1
+270,opt_match_per_stream,fftools\ffmpeg_opt.c,"
+static unsigned opt_match_per_stream(void *logctx, enum OptionType type,
+                                     const SpecifierOptList *sol,
+                                     AVFormatContext *fc, AVStream *st)
+{",1
+271,opt_match_per_stream_group,fftools\ffmpeg_opt.c,"
+static unsigned opt_match_per_stream_group(void *logctx, enum OptionType type,
+                                           const SpecifierOptList *sol,
+                                           AVFormatContext *fc, AVStreamGroup *stg)
+{",1
+272,view_specifier_parse,fftools\ffmpeg_opt.c,"
+int view_specifier_parse(const char **pspec, ViewSpecifier *vs)
+{",1
+273,parse_and_set_vsync,fftools\ffmpeg_opt.c,"
+int parse_and_set_vsync(const char *arg, enum VideoSyncMethod *vsync_var, int file_idx, int st_idx, int is_global)
+{",1
+274,correct_input_start_times,fftools\ffmpeg_opt.c,"
+static void correct_input_start_times(void)
+{",1
+275,apply_sync_offsets,fftools\ffmpeg_opt.c,"
+static int apply_sync_offsets(void)
+{",1
+276,opt_filter_threads,fftools\ffmpeg_opt.c,"
+static int opt_filter_threads(void *optctx, const char *opt, const char *arg)
+{",1
+277,opt_abort_on,fftools\ffmpeg_opt.c,"
+static int opt_abort_on(void *optctx, const char *opt, const char *arg)
+{",1
+278,opt_stats_period,fftools\ffmpeg_opt.c,"
+static int opt_stats_period(void *optctx, const char *opt, const char *arg)
+{",1
+279,opt_audio_codec,fftools\ffmpeg_opt.c,"
+static int opt_audio_codec(void *optctx, const char *opt, const char *arg)
+{",1
+280,opt_video_codec,fftools\ffmpeg_opt.c,"
+static int opt_video_codec(void *optctx, const char *opt, const char *arg)
+{",1
+281,opt_subtitle_codec,fftools\ffmpeg_opt.c,"
+static int opt_subtitle_codec(void *optctx, const char *opt, const char *arg)
+{",1
+282,opt_data_codec,fftools\ffmpeg_opt.c,"
+static int opt_data_codec(void *optctx, const char *opt, const char *arg)
+{",1
+283,opt_map,fftools\ffmpeg_opt.c,"
+static int opt_map(void *optctx, const char *opt, const char *arg)
+{",1
+284,opt_attach,fftools\ffmpeg_opt.c,"
+static int opt_attach(void *optctx, const char *opt, const char *arg)
+{",1
+285,opt_sdp_file,fftools\ffmpeg_opt.c,"
+static int opt_sdp_file(void *optctx, const char *opt, const char *arg)
+{",1
+286,opt_vaapi_device,fftools\ffmpeg_opt.c,"
+static int opt_vaapi_device(void *optctx, const char *opt, const char *arg)
+{",1
+287,opt_qsv_device,fftools\ffmpeg_opt.c,"
+static int opt_qsv_device(void *optctx, const char *opt, const char *arg)
+{",1
+288,opt_init_hw_device,fftools\ffmpeg_opt.c,"
+static int opt_init_hw_device(void *optctx, const char *opt, const char *arg)
+{",1
+289,opt_filter_hw_device,fftools\ffmpeg_opt.c,"
+static int opt_filter_hw_device(void *optctx, const char *opt, const char *arg)
+{",1
+290,opt_recording_timestamp,fftools\ffmpeg_opt.c,"
+static int opt_recording_timestamp(void *optctx, const char *opt, const char *arg)
+{",1
+291,find_codec,fftools\ffmpeg_opt.c,"
+int find_codec(void *logctx, const char *name,
+               enum AVMediaType type, int encoder, const AVCodec **pcodec)
+{",1
+292,assert_file_overwrite,fftools\ffmpeg_opt.c,"
+int assert_file_overwrite(const char *filename)
+{",1
+293,opt_streamid,fftools\ffmpeg_opt.c,"
+static int opt_streamid(void *optctx, const char *opt, const char *arg)
+{",1
+294,opt_target,fftools\ffmpeg_opt.c,"
+static int opt_target(void *optctx, const char *opt, const char *arg)
+{",1
+295,opt_vstats_file,fftools\ffmpeg_opt.c,"
+static int opt_vstats_file(void *optctx, const char *opt, const char *arg)
+{",1
+296,opt_vstats,fftools\ffmpeg_opt.c,"
+static int opt_vstats(void *optctx, const char *opt, const char *arg)
+{",1
+297,opt_video_frames,fftools\ffmpeg_opt.c,"
+static int opt_video_frames(void *optctx, const char *opt, const char *arg)
+{",1
+298,opt_audio_frames,fftools\ffmpeg_opt.c,"
+static int opt_audio_frames(void *optctx, const char *opt, const char *arg)
+{",1
+299,opt_data_frames,fftools\ffmpeg_opt.c,"
+static int opt_data_frames(void *optctx, const char *opt, const char *arg)
+{",1
+300,opt_default_new,fftools\ffmpeg_opt.c,"
+static int opt_default_new(OptionsContext *o, const char *opt, const char *arg)
+{",1
+301,opt_preset,fftools\ffmpeg_opt.c,"
+static int opt_preset(void *optctx, const char *opt, const char *arg)
+{",1
+302,opt_old2new,fftools\ffmpeg_opt.c,"
+static int opt_old2new(void *optctx, const char *opt, const char *arg)
+{",1
+303,opt_bitrate,fftools\ffmpeg_opt.c,"
+static int opt_bitrate(void *optctx, const char *opt, const char *arg)
+{",1
+304,opt_qscale,fftools\ffmpeg_opt.c,"
+static int opt_qscale(void *optctx, const char *opt, const char *arg)
+{",1
+305,opt_profile,fftools\ffmpeg_opt.c,"
+static int opt_profile(void *optctx, const char *opt, const char *arg)
+{",1
+306,opt_video_filters,fftools\ffmpeg_opt.c,"
+static int opt_video_filters(void *optctx, const char *opt, const char *arg)
+{",1
+307,opt_audio_filters,fftools\ffmpeg_opt.c,"
+static int opt_audio_filters(void *optctx, const char *opt, const char *arg)
+{",1
+308,opt_vsync,fftools\ffmpeg_opt.c,"
+static int opt_vsync(void *optctx, const char *opt, const char *arg)
+{",1
+309,opt_timecode,fftools\ffmpeg_opt.c,"
+static int opt_timecode(void *optctx, const char *opt, const char *arg)
+{",1
+310,opt_audio_qscale,fftools\ffmpeg_opt.c,"
+static int opt_audio_qscale(void *optctx, const char *opt, const char *arg)
+{",1
+311,opt_filter_complex,fftools\ffmpeg_opt.c,"
+static int opt_filter_complex(void *optctx, const char *opt, const char *arg)
+{",1
+312,opt_filter_complex_script,fftools\ffmpeg_opt.c,"
+static int opt_filter_complex_script(void *optctx, const char *opt, const char *arg)
+{",1
+313,show_help_default,fftools\ffmpeg_opt.c,"
+void show_help_default(const char *opt, const char *arg)
+{",1
+314,show_usage,fftools\ffmpeg_opt.c,"
+void show_usage(void)
+{",1
+315,open_files,fftools\ffmpeg_opt.c,"
+static int open_files(OptionGroupList *l, const char *inout, Scheduler *sch,
+                      int (*open_file)(const OptionsContext*, const char*,
+                                       Scheduler*))
+{",1
+316,ffmpeg_parse_options,fftools\ffmpeg_opt.c,"
+int ffmpeg_parse_options(int argc, char **argv, Scheduler *sch)
+{",1
+317,opt_progress,fftools\ffmpeg_opt.c,"
+static int opt_progress(void *optctx, const char *opt, const char *arg)
+{",1
+318,opt_timelimit,fftools\ffmpeg_opt.c,"
+int opt_timelimit(void *optctx, const char *opt, const char *arg)
+{",1
+319,opt_qphist,fftools\ffmpeg_opt.c,"
+static int opt_qphist(void *optctx, const char *opt, const char *arg)
+{",1
+320,opt_adrift_threshold,fftools\ffmpeg_opt.c,"
+static int opt_adrift_threshold(void *optctx, const char *opt, const char *arg)
+{",1
+321,waiter_wait,fftools\ffmpeg_sched.c,"
+static int waiter_wait(Scheduler *sch, SchWaiter *w)
+{",1
+322,waiter_set,fftools\ffmpeg_sched.c,"
+static void waiter_set(SchWaiter *w, int choked)
+{",1
+323,waiter_init,fftools\ffmpeg_sched.c,"
+static int waiter_init(SchWaiter *w)
+{",1
+324,waiter_uninit,fftools\ffmpeg_sched.c,"
+static void waiter_uninit(SchWaiter *w)
+{",1
+325,queue_alloc,fftools\ffmpeg_sched.c,"
+static int queue_alloc(ThreadQueue **ptq, unsigned nb_streams, unsigned queue_size,
+                       enum QueueType type)
+{",1
+326,task_start,fftools\ffmpeg_sched.c,"
+static int task_start(SchTask *task)
+{",1
+327,task_init,fftools\ffmpeg_sched.c,"
+static void task_init(Scheduler *sch, SchTask *task, enum SchedulerNodeType type, unsigned idx,
+                      SchThreadFunc func, void *func_arg)
+{",1
+328,trailing_dts,fftools\ffmpeg_sched.c,"
+static int64_t trailing_dts(const Scheduler *sch, int count_finished)
+{",1
+329,sch_remove_filtergraph,fftools\ffmpeg_sched.c,"
+void sch_remove_filtergraph(Scheduler *sch, int idx)
+{",1
+330,sch_free,fftools\ffmpeg_sched.c,"
+void sch_free(Scheduler **psch)
+{",1
+331,sch_sdp_filename,fftools\ffmpeg_sched.c,"
+int sch_sdp_filename(Scheduler *sch, const char *sdp_filename)
+{",1
+332,sch_add_mux,fftools\ffmpeg_sched.c,"
+int sch_add_mux(Scheduler *sch, SchThreadFunc func, int (*init)(void *),
+                void *arg, int sdp_auto, unsigned thread_queue_size)
+{",1
+333,sch_add_mux_stream,fftools\ffmpeg_sched.c,"
+int sch_add_mux_stream(Scheduler *sch, unsigned mux_idx)
+{",1
+334,sch_add_demux,fftools\ffmpeg_sched.c,"
+int sch_add_demux(Scheduler *sch, SchThreadFunc func, void *ctx)
+{",1
+335,sch_add_demux_stream,fftools\ffmpeg_sched.c,"
+int sch_add_demux_stream(Scheduler *sch, unsigned demux_idx)
+{",1
+336,sch_add_dec_output,fftools\ffmpeg_sched.c,"
+int sch_add_dec_output(Scheduler *sch, unsigned dec_idx)
+{",1
+337,sch_add_dec,fftools\ffmpeg_sched.c,"
+int sch_add_dec(Scheduler *sch, SchThreadFunc func, void *ctx, int send_end_ts)
+{",1
+338,sch_add_enc,fftools\ffmpeg_sched.c,"
+int sch_add_enc(Scheduler *sch, SchThreadFunc func, void *ctx,
+                int (*open_cb)(void *opaque, const AVFrame *frame))
+{",1
+339,sch_add_filtergraph,fftools\ffmpeg_sched.c,"
+int sch_add_filtergraph(Scheduler *sch, unsigned nb_inputs, unsigned nb_outputs,
+                        SchThreadFunc func, void *ctx)
+{",1
+340,sch_add_sq_enc,fftools\ffmpeg_sched.c,"
+int sch_add_sq_enc(Scheduler *sch, uint64_t buf_size_us, void *logctx)
+{",1
+341,sch_sq_add_enc,fftools\ffmpeg_sched.c,"
+int sch_sq_add_enc(Scheduler *sch, unsigned sq_idx, unsigned enc_idx,
+                   int limiting, uint64_t max_frames)
+{",1
+342,sch_connect,fftools\ffmpeg_sched.c,"
+int sch_connect(Scheduler *sch, SchedulerNode src, SchedulerNode dst)
+{",1
+343,mux_task_start,fftools\ffmpeg_sched.c,"
+static int mux_task_start(SchMux *mux)
+{",1
+344,print_sdp,fftools\ffmpeg_sched.c,"
+int print_sdp(const char *filename);
+
+static int mux_init(Scheduler *sch, SchMux *mux)
+{",1
+345,sch_mux_stream_buffering,fftools\ffmpeg_sched.c,"
+void sch_mux_stream_buffering(Scheduler *sch, unsigned mux_idx, unsigned stream_idx,
+                              size_t data_threshold, int max_packets)
+{",1
+346,sch_mux_stream_ready,fftools\ffmpeg_sched.c,"
+int sch_mux_stream_ready(Scheduler *sch, unsigned mux_idx, unsigned stream_idx)
+{",1
+347,sch_mux_sub_heartbeat_add,fftools\ffmpeg_sched.c,"
+int sch_mux_sub_heartbeat_add(Scheduler *sch, unsigned mux_idx, unsigned stream_idx,
+                              unsigned dec_idx)
+{",1
+348,unchoke_for_stream,fftools\ffmpeg_sched.c,"
+static void unchoke_for_stream(Scheduler *sch, SchedulerNode src);
+
+// Unchoke any filter graphs that are downstream of this node, to prevent it
+// from getting stuck trying to push data to a full queue
+static void unchoke_downstream(Scheduler *sch, SchedulerNode *dst)
+{",1
+349,unchoke_for_stream,fftools\ffmpeg_sched.c,"
+static void unchoke_for_stream(Scheduler *sch, SchedulerNode src)
+{",1
+350,choke_demux,fftools\ffmpeg_sched.c,"
+static void choke_demux(const Scheduler *sch, int demux_id, int choked)
+{",1
+351,schedule_update_locked,fftools\ffmpeg_sched.c,"
+static void schedule_update_locked(Scheduler *sch)
+{",1
+352,src_filtergraph,fftools\ffmpeg_sched.c,"
+static SchedulerNode src_filtergraph(const Scheduler *sch, SchedulerNode src)
+{",1
+353,check_acyclic_for_output,fftools\ffmpeg_sched.c,"
+static int
+check_acyclic_for_output(const Scheduler *sch, SchedulerNode src,
+                         uint8_t *filters_visited, SchedulerNode *filters_stack)
+{",1
+354,check_acyclic,fftools\ffmpeg_sched.c,"
+static int check_acyclic(Scheduler *sch)
+{",1
+355,start_prepare,fftools\ffmpeg_sched.c,"
+static int start_prepare(Scheduler *sch)
+{",1
+356,sch_start,fftools\ffmpeg_sched.c,"
+int sch_start(Scheduler *sch)
+{",1
+357,sch_wait,fftools\ffmpeg_sched.c,"
+int sch_wait(Scheduler *sch, uint64_t timeout_us, int64_t *transcode_ts)
+{",1
+358,enc_open,fftools\ffmpeg_sched.c,"
+static int enc_open(Scheduler *sch, SchEnc *enc, const AVFrame *frame)
+{",1
+359,send_to_enc_thread,fftools\ffmpeg_sched.c,"
+static int send_to_enc_thread(Scheduler *sch, SchEnc *enc, AVFrame *frame)
+{",1
+360,send_to_enc_sq,fftools\ffmpeg_sched.c,"
+static int send_to_enc_sq(Scheduler *sch, SchEnc *enc, AVFrame *frame)
+{",1
+361,send_to_enc,fftools\ffmpeg_sched.c,"
+static int send_to_enc(Scheduler *sch, SchEnc *enc, AVFrame *frame)
+{",1
+362,mux_queue_packet,fftools\ffmpeg_sched.c,"
+static int mux_queue_packet(SchMux *mux, SchMuxStream *ms, AVPacket *pkt)
+{",1
+363,send_to_mux,fftools\ffmpeg_sched.c,"
+static int send_to_mux(Scheduler *sch, SchMux *mux, unsigned stream_idx,
+                       AVPacket *pkt)
+{",1
+364,demux_stream_send_to_dst,fftools\ffmpeg_sched.c,"
+static int
+demux_stream_send_to_dst(Scheduler *sch, const SchedulerNode dst,
+                         uint8_t *dst_finished, AVPacket *pkt, unsigned flags)
+{",1
+365,demux_send_for_stream,fftools\ffmpeg_sched.c,"
+static int demux_send_for_stream(Scheduler *sch, SchDemux *d, SchDemuxStream *ds,
+                                 AVPacket *pkt, unsigned flags)
+{",1
+366,demux_flush,fftools\ffmpeg_sched.c,"
+static int demux_flush(Scheduler *sch, SchDemux *d, AVPacket *pkt)
+{",1
+367,sch_demux_send,fftools\ffmpeg_sched.c,"
+int sch_demux_send(Scheduler *sch, unsigned demux_idx, AVPacket *pkt,
+                   unsigned flags)
+{",1
+368,demux_done,fftools\ffmpeg_sched.c,"
+static int demux_done(Scheduler *sch, unsigned demux_idx)
+{",1
+369,sch_mux_receive,fftools\ffmpeg_sched.c,"
+int sch_mux_receive(Scheduler *sch, unsigned mux_idx, AVPacket *pkt)
+{",1
+370,sch_mux_receive_finish,fftools\ffmpeg_sched.c,"
+void sch_mux_receive_finish(Scheduler *sch, unsigned mux_idx, unsigned stream_idx)
+{",1
+371,sch_mux_sub_heartbeat,fftools\ffmpeg_sched.c,"
+int sch_mux_sub_heartbeat(Scheduler *sch, unsigned mux_idx, unsigned stream_idx,
+                          const AVPacket *pkt)
+{",1
+372,mux_done,fftools\ffmpeg_sched.c,"
+static int mux_done(Scheduler *sch, unsigned mux_idx)
+{",1
+373,sch_dec_receive,fftools\ffmpeg_sched.c,"
+int sch_dec_receive(Scheduler *sch, unsigned dec_idx, AVPacket *pkt)
+{",1
+374,send_to_filter,fftools\ffmpeg_sched.c,"
+static int send_to_filter(Scheduler *sch, SchFilterGraph *fg,
+                          unsigned in_idx, AVFrame *frame)
+{",1
+375,dec_send_to_dst,fftools\ffmpeg_sched.c,"
+static int dec_send_to_dst(Scheduler *sch, const SchedulerNode dst,
+                           uint8_t *dst_finished, AVFrame *frame)
+{",1
+376,sch_dec_send,fftools\ffmpeg_sched.c,"
+int sch_dec_send(Scheduler *sch, unsigned dec_idx,
+                 unsigned out_idx, AVFrame *frame)
+{",1
+377,dec_done,fftools\ffmpeg_sched.c,"
+static int dec_done(Scheduler *sch, unsigned dec_idx)
+{",1
+378,sch_enc_receive,fftools\ffmpeg_sched.c,"
+int sch_enc_receive(Scheduler *sch, unsigned enc_idx, AVFrame *frame)
+{",1
+379,enc_send_to_dst,fftools\ffmpeg_sched.c,"
+static int enc_send_to_dst(Scheduler *sch, const SchedulerNode dst,
+                           uint8_t *dst_finished, AVPacket *pkt)
+{",1
+380,sch_enc_send,fftools\ffmpeg_sched.c,"
+int sch_enc_send(Scheduler *sch, unsigned enc_idx, AVPacket *pkt)
+{",1
+381,enc_done,fftools\ffmpeg_sched.c,"
+static int enc_done(Scheduler *sch, unsigned enc_idx)
+{",1
+382,sch_filter_receive,fftools\ffmpeg_sched.c,"
+int sch_filter_receive(Scheduler *sch, unsigned fg_idx,
+                       unsigned *in_idx, AVFrame *frame)
+{",1
+383,sch_filter_receive_finish,fftools\ffmpeg_sched.c,"
+void sch_filter_receive_finish(Scheduler *sch, unsigned fg_idx, unsigned in_idx)
+{",1
+384,sch_filter_send,fftools\ffmpeg_sched.c,"
+int sch_filter_send(Scheduler *sch, unsigned fg_idx, unsigned out_idx, AVFrame *frame)
+{",1
+385,filter_done,fftools\ffmpeg_sched.c,"
+static int filter_done(Scheduler *sch, unsigned fg_idx)
+{",1
+386,sch_filter_command,fftools\ffmpeg_sched.c,"
+int sch_filter_command(Scheduler *sch, unsigned fg_idx, AVFrame *frame)
+{",1
+387,sch_filter_choke_inputs,fftools\ffmpeg_sched.c,"
+void sch_filter_choke_inputs(Scheduler *sch, unsigned fg_idx)
+{",1
+388,task_cleanup,fftools\ffmpeg_sched.c,"
+static int task_cleanup(Scheduler *sch, SchedulerNode node)
+{",1
+389,task_stop,fftools\ffmpeg_sched.c,"
+static int task_stop(Scheduler *sch, SchTask *task)
+{",1
+390,sch_stop,fftools\ffmpeg_sched.c,"
+int sch_stop(Scheduler *sch, int64_t *finish_ts)
+{",1
+391,opt_add_vfilter,fftools\ffplay.c,"
+static int opt_add_vfilter(void *optctx, const char *opt, const char *arg)
+{",1
+392,cmp_audio_fmts,fftools\ffplay.c,"
+static inline
+int cmp_audio_fmts(enum AVSampleFormat fmt1, int64_t channel_count1,
+                   enum AVSampleFormat fmt2, int64_t channel_count2)
+{",1
+393,packet_queue_put_private,fftools\ffplay.c,"
+static int packet_queue_put_private(PacketQueue *q, AVPacket *pkt)
+{",1
+394,packet_queue_put,fftools\ffplay.c,"
+static int packet_queue_put(PacketQueue *q, AVPacket *pkt)
+{",1
+395,packet_queue_put_nullpacket,fftools\ffplay.c,"
+static int packet_queue_put_nullpacket(PacketQueue *q, AVPacket *pkt, int stream_index)
+{",1
+396,packet_queue_init,fftools\ffplay.c,"
+static int packet_queue_init(PacketQueue *q)
+{",1
+397,packet_queue_flush,fftools\ffplay.c,"
+static void packet_queue_flush(PacketQueue *q)
+{",1
+398,packet_queue_destroy,fftools\ffplay.c,"
+static void packet_queue_destroy(PacketQueue *q)
+{",1
+399,packet_queue_abort,fftools\ffplay.c,"
+static void packet_queue_abort(PacketQueue *q)
+{",1
+400,packet_queue_start,fftools\ffplay.c,"
+static void packet_queue_start(PacketQueue *q)
+{",1
+401,packet_queue_get,fftools\ffplay.c,"
+static int packet_queue_get(PacketQueue *q, AVPacket *pkt, int block, int *serial)
+{",1
+402,decoder_init,fftools\ffplay.c,"
+static int decoder_init(Decoder *d, AVCodecContext *avctx, PacketQueue *queue, SDL_cond *empty_queue_cond) {",1
+403,decoder_decode_frame,fftools\ffplay.c,"
+static int decoder_decode_frame(Decoder *d, AVFrame *frame, AVSubtitle *sub) {",1
+404,decoder_destroy,fftools\ffplay.c,"
+static void decoder_destroy(Decoder *d) {",1
+405,frame_queue_unref_item,fftools\ffplay.c,"
+static void frame_queue_unref_item(Frame *vp)
+{",1
+406,frame_queue_init,fftools\ffplay.c,"
+static int frame_queue_init(FrameQueue *f, PacketQueue *pktq, int max_size, int keep_last)
+{",1
+407,frame_queue_destroy,fftools\ffplay.c,"
+static void frame_queue_destroy(FrameQueue *f)
+{",1
+408,frame_queue_signal,fftools\ffplay.c,"
+static void frame_queue_signal(FrameQueue *f)
+{",1
+409,frame_queue_push,fftools\ffplay.c,"
+static void frame_queue_push(FrameQueue *f)
+{",1
+410,frame_queue_next,fftools\ffplay.c,"
+static void frame_queue_next(FrameQueue *f)
+{",1
+411,frame_queue_nb_remaining,fftools\ffplay.c,"
+static int frame_queue_nb_remaining(FrameQueue *f)
+{",1
+412,frame_queue_last_pos,fftools\ffplay.c,"
+static int64_t frame_queue_last_pos(FrameQueue *f)
+{",1
+413,decoder_abort,fftools\ffplay.c,"
+static void decoder_abort(Decoder *d, FrameQueue *fq)
+{",1
+414,fill_rectangle,fftools\ffplay.c,"
+static inline void fill_rectangle(int x, int y, int w, int h)
+{",1
+415,realloc_texture,fftools\ffplay.c,"
+static int realloc_texture(SDL_Texture **texture, Uint32 new_format, int new_width, int new_height, SDL_BlendMode blendmode, int init_texture)
+{",1
+416,calculate_display_rect,fftools\ffplay.c,"
+static void calculate_display_rect(SDL_Rect *rect,
+                                   int scr_xleft, int scr_ytop, int scr_width, int scr_height,
+                                   int pic_width, int pic_height, AVRational pic_sar)
+{",1
+417,get_sdl_pix_fmt_and_blendmode,fftools\ffplay.c,"
+static void get_sdl_pix_fmt_and_blendmode(int format, Uint32 *sdl_pix_fmt, SDL_BlendMode *sdl_blendmode)
+{",1
+418,upload_texture,fftools\ffplay.c,"
+static int upload_texture(SDL_Texture **tex, AVFrame *frame)
+{",1
+419,set_sdl_yuv_conversion_mode,fftools\ffplay.c,"
+static void set_sdl_yuv_conversion_mode(AVFrame *frame)
+{",1
+420,video_image_display,fftools\ffplay.c,"
+static void video_image_display(VideoState *is)
+{",1
+421,compute_mod,fftools\ffplay.c,"
+static inline int compute_mod(int a, int b)
+{",1
+422,video_audio_display,fftools\ffplay.c,"
+static void video_audio_display(VideoState *s)
+{",1
+423,stream_component_close,fftools\ffplay.c,"
+static void stream_component_close(VideoState *is, int stream_index)
+{",1
+424,stream_close,fftools\ffplay.c,"
+static void stream_close(VideoState *is)
+{",1
+425,do_exit,fftools\ffplay.c,"
+static void do_exit(VideoState *is)
+{",1
+426,sigterm_handler,fftools\ffplay.c,"
+static void sigterm_handler(int sig)
+{",1
+427,set_default_window_size,fftools\ffplay.c,"
+static void set_default_window_size(int width, int height, AVRational sar)
+{",1
+428,video_open,fftools\ffplay.c,"
+static int video_open(VideoState *is)
+{",1
+429,video_display,fftools\ffplay.c,"
+static void video_display(VideoState *is)
+{",1
+430,get_clock,fftools\ffplay.c,"
+static double get_clock(Clock *c)
+{",1
+431,set_clock_at,fftools\ffplay.c,"
+static void set_clock_at(Clock *c, double pts, int serial, double time)
+{",1
+432,set_clock,fftools\ffplay.c,"
+static void set_clock(Clock *c, double pts, int serial)
+{",1
+433,set_clock_speed,fftools\ffplay.c,"
+static void set_clock_speed(Clock *c, double speed)
+{",1
+434,init_clock,fftools\ffplay.c,"
+static void init_clock(Clock *c, int *queue_serial)
+{",1
+435,sync_clock_to_slave,fftools\ffplay.c,"
+static void sync_clock_to_slave(Clock *c, Clock *slave)
+{",1
+436,get_master_sync_type,fftools\ffplay.c,"
+static int get_master_sync_type(VideoState *is) {",1
+437,get_master_clock,fftools\ffplay.c,"
+static double get_master_clock(VideoState *is)
+{",1
+438,check_external_clock_speed,fftools\ffplay.c,"
+static void check_external_clock_speed(VideoState *is) {",1
+439,stream_seek,fftools\ffplay.c,"
+static void stream_seek(VideoState *is, int64_t pos, int64_t rel, int by_bytes)
+{",1
+440,stream_toggle_pause,fftools\ffplay.c,"
+static void stream_toggle_pause(VideoState *is)
+{",1
+441,toggle_pause,fftools\ffplay.c,"
+static void toggle_pause(VideoState *is)
+{",1
+442,toggle_mute,fftools\ffplay.c,"
+static void toggle_mute(VideoState *is)
+{",1
+443,update_volume,fftools\ffplay.c,"
+static void update_volume(VideoState *is, int sign, double step)
+{",1
+444,step_to_next_frame,fftools\ffplay.c,"
+static void step_to_next_frame(VideoState *is)
+{",1
+445,compute_target_delay,fftools\ffplay.c,"
+static double compute_target_delay(double delay, VideoState *is)
+{",1
+446,vp_duration,fftools\ffplay.c,"
+static double vp_duration(VideoState *is, Frame *vp, Frame *nextvp) {",1
+447,update_video_pts,fftools\ffplay.c,"
+static void update_video_pts(VideoState *is, double pts, int serial)
+{",1
+448,video_refresh,fftools\ffplay.c,"
+static void video_refresh(void *opaque, double *remaining_time)
+{",1
+449,queue_picture,fftools\ffplay.c,"
+static int queue_picture(VideoState *is, AVFrame *src_frame, double pts, double duration, int64_t pos, int serial)
+{",1
+450,get_video_frame,fftools\ffplay.c,"
+static int get_video_frame(VideoState *is, AVFrame *frame)
+{",1
+451,configure_filtergraph,fftools\ffplay.c,"
+static int configure_filtergraph(AVFilterGraph *graph, const char *filtergraph,
+                                 AVFilterContext *source_ctx, AVFilterContext *sink_ctx)
+{",1
+452,configure_video_filters,fftools\ffplay.c,"
+static int configure_video_filters(AVFilterGraph *graph, VideoState *is, const char *vfilters, AVFrame *frame)
+{",1
+453,configure_audio_filters,fftools\ffplay.c,"
+static int configure_audio_filters(VideoState *is, const char *afilters, int force_output_format)
+{",1
+454,audio_thread,fftools\ffplay.c,"
+static int audio_thread(void *arg)
+{",1
+455,decoder_start,fftools\ffplay.c,"
+static int decoder_start(Decoder *d, int (*fn)(void *), const char *thread_name, void* arg)
+{",1
+456,video_thread,fftools\ffplay.c,"
+static int video_thread(void *arg)
+{",1
+457,subtitle_thread,fftools\ffplay.c,"
+static int subtitle_thread(void *arg)
+{",1
+458,update_sample_display,fftools\ffplay.c,"
+static void update_sample_display(VideoState *is, short *samples, int samples_size)
+{",1
+459,synchronize_audio,fftools\ffplay.c,"
+static int synchronize_audio(VideoState *is, int nb_samples)
+{",1
+460,audio_decode_frame,fftools\ffplay.c,"
+static int audio_decode_frame(VideoState *is)
+{",1
+461,sdl_audio_callback,fftools\ffplay.c,"
+static void sdl_audio_callback(void *opaque, Uint8 *stream, int len)
+{",1
+462,audio_open,fftools\ffplay.c,"
+static int audio_open(void *opaque, AVChannelLayout *wanted_channel_layout, int wanted_sample_rate, struct AudioParams *audio_hw_params)
+{",1
+463,create_hwaccel,fftools\ffplay.c,"
+static int create_hwaccel(AVBufferRef **device_ctx)
+{",1
+464,stream_component_open,fftools\ffplay.c,"
+static int stream_component_open(VideoState *is, int stream_index)
+{",1
+465,decode_interrupt_cb,fftools\ffplay.c,"
+static int decode_interrupt_cb(void *ctx)
+{",1
+466,stream_has_enough_packets,fftools\ffplay.c,"
+static int stream_has_enough_packets(AVStream *st, int stream_id, PacketQueue *queue) {",1
+467,is_realtime,fftools\ffplay.c,"
+static int is_realtime(AVFormatContext *s)
+{",1
+468,read_thread,fftools\ffplay.c,"
+static int read_thread(void *arg)
+{",1
+469,stream_cycle_channel,fftools\ffplay.c,"
+static void stream_cycle_channel(VideoState *is, int codec_type)
+{",1
+470,toggle_full_screen,fftools\ffplay.c,"
+static void toggle_full_screen(VideoState *is)
+{",1
+471,toggle_audio_display,fftools\ffplay.c,"
+static void toggle_audio_display(VideoState *is)
+{",1
+472,refresh_loop_wait_event,fftools\ffplay.c,"
+static void refresh_loop_wait_event(VideoState *is, SDL_Event *event) {",1
+473,seek_chapter,fftools\ffplay.c,"
+static void seek_chapter(VideoState *is, int incr)
+{",1
+474,event_loop,fftools\ffplay.c,"
+static void event_loop(VideoState *cur_stream)
+{",1
+475,opt_width,fftools\ffplay.c,"
+static int opt_width(void *optctx, const char *opt, const char *arg)
+{",1
+476,opt_height,fftools\ffplay.c,"
+static int opt_height(void *optctx, const char *opt, const char *arg)
+{",1
+477,opt_format,fftools\ffplay.c,"
+static int opt_format(void *optctx, const char *opt, const char *arg)
+{",1
+478,opt_sync,fftools\ffplay.c,"
+static int opt_sync(void *optctx, const char *opt, const char *arg)
+{",1
+479,opt_show_mode,fftools\ffplay.c,"
+static int opt_show_mode(void *optctx, const char *opt, const char *arg)
+{",1
+480,opt_input_file,fftools\ffplay.c,"
+static int opt_input_file(void *optctx, const char *filename)
+{",1
+481,opt_codec,fftools\ffplay.c,"
+static int opt_codec(void *optctx, const char *opt, const char *arg)
+{",1
+482,show_usage,fftools\ffplay.c,"
+static void show_usage(void)
+{",1
+483,show_help_default,fftools\ffplay.c,"
+void show_help_default(const char *opt, const char *arg)
+{",1
+484,main,fftools\ffplay.c,"
+int main(int argc, char **argv)
+{",1
+485,vk_log_cb,fftools\ffplay_renderer.c,"
+static void vk_log_cb(void *log_priv, enum pl_log_level level,
+                      const char *msg)
+{",0
+486,enable_debug,fftools\ffplay_renderer.c,"
+static inline int enable_debug(const AVDictionary *opt)
+{",0
+487,hwctx_lock_queue,fftools\ffplay_renderer.c,"
+static void hwctx_lock_queue(void *priv, uint32_t qf, uint32_t qidx)
+{",0
+488,hwctx_unlock_queue,fftools\ffplay_renderer.c,"
+static void hwctx_unlock_queue(void *priv, uint32_t qf, uint32_t qidx)
+{",0
+489,add_instance_extension,fftools\ffplay_renderer.c,"
+static int add_instance_extension(const char **ext, unsigned num_ext,
+                                  const AVDictionary *opt,
+                                  AVDictionary **dict)
+{",0
+490,add_device_extension,fftools\ffplay_renderer.c,"
+static int add_device_extension(const AVDictionary *opt,
+                                AVDictionary **dict)
+{",0
+491,create_vk_by_hwcontext,fftools\ffplay_renderer.c,"
+static int create_vk_by_hwcontext(VkRenderer *renderer,
+                                  const char **ext, unsigned num_ext,
+                                  const AVDictionary *opt)
+{",0
+492,placebo_lock_queue,fftools\ffplay_renderer.c,"
+static void placebo_lock_queue(struct AVHWDeviceContext *dev_ctx,
+                       uint32_t queue_family, uint32_t index)
+{",0
+493,placebo_unlock_queue,fftools\ffplay_renderer.c,"
+static void placebo_unlock_queue(struct AVHWDeviceContext *dev_ctx,
+                         uint32_t queue_family,
+                         uint32_t index)
+{",0
+494,get_decode_queue,fftools\ffplay_renderer.c,"
+static int get_decode_queue(VkRenderer *renderer, int *index, int *count)
+{",0
+495,create_vk_by_placebo,fftools\ffplay_renderer.c,"
+static int create_vk_by_placebo(VkRenderer *renderer,
+                                const char **ext, unsigned num_ext,
+                                const AVDictionary *opt)
+{",0
+496,create,fftools\ffplay_renderer.c,"
+static int create(VkRenderer *renderer, SDL_Window *window, AVDictionary *opt)
+{",0
+497,get_hw_dev,fftools\ffplay_renderer.c,"
+static int get_hw_dev(VkRenderer *renderer, AVBufferRef **dev)
+{",0
+498,create_hw_frame,fftools\ffplay_renderer.c,"
+static int create_hw_frame(VkRenderer *renderer, AVFrame *frame)
+{",0
+499,check_hw_transfer,fftools\ffplay_renderer.c,"
+static inline int check_hw_transfer(RendererContext *ctx, AVFrame *frame)
+{",0
+500,move_to_output_frame,fftools\ffplay_renderer.c,"
+static inline int move_to_output_frame(RendererContext *ctx, AVFrame *frame)
+{",0
+501,map_frame,fftools\ffplay_renderer.c,"
+static int map_frame(VkRenderer *renderer, AVFrame *frame, int use_hw_frame)
+{",0
+502,transfer_frame,fftools\ffplay_renderer.c,"
+static int transfer_frame(VkRenderer *renderer, AVFrame *frame, int use_hw_frame)
+{",0
+503,convert_frame,fftools\ffplay_renderer.c,"
+static int convert_frame(VkRenderer *renderer, AVFrame *frame)
+{",0
+504,display,fftools\ffplay_renderer.c,"
+static int display(VkRenderer *renderer, AVFrame *frame)
+{",0
+505,resize,fftools\ffplay_renderer.c,"
+static int resize(VkRenderer *renderer, int width, int height)
+{",0
+506,destroy,fftools\ffplay_renderer.c,"
+static void destroy(VkRenderer *renderer)
+{",0
+507,vk_renderer_create,fftools\ffplay_renderer.c,"
+int vk_renderer_create(VkRenderer *renderer, SDL_Window *window,
+                       AVDictionary *opt)
+{",0
+508,vk_renderer_get_hw_dev,fftools\ffplay_renderer.c,"
+int vk_renderer_get_hw_dev(VkRenderer *renderer, AVBufferRef **dev)
+{",0
+509,vk_renderer_display,fftools\ffplay_renderer.c,"
+int vk_renderer_display(VkRenderer *renderer, AVFrame *frame)
+{",0
+510,vk_renderer_resize,fftools\ffplay_renderer.c,"
+int vk_renderer_resize(VkRenderer *renderer, int width, int height)
+{",0
+511,vk_renderer_destroy,fftools\ffplay_renderer.c,"
+void vk_renderer_destroy(VkRenderer *renderer)
+{",0
+512,log_callback,fftools\ffprobe.c,"
+static void log_callback(void *ptr, int level, const char *fmt, va_list vl)
+{",0
+513,show_tags,fftools\ffprobe.c,"
+static inline int show_tags(AVTextFormatContext *tfc, AVDictionary *tags, int section_id)
+{",0
+514,print_displaymatrix,fftools\ffprobe.c,"
+static void print_displaymatrix(AVTextFormatContext *tfc, const int32_t matrix[9])
+{",0
+515,print_mastering_display_metadata,fftools\ffprobe.c,"
+static void print_mastering_display_metadata(AVTextFormatContext *tfc,
+                                             const AVMasteringDisplayMetadata *metadata)
+{",0
+516,print_context_light_level,fftools\ffprobe.c,"
+static void print_context_light_level(AVTextFormatContext *tfc,
+                                      const AVContentLightMetadata *metadata)
+{",0
+517,print_dovi_metadata,fftools\ffprobe.c,"
+static void print_dovi_metadata(AVTextFormatContext *tfc, const AVDOVIMetadata *dovi)
+{",0
+518,print_dynamic_hdr10_plus,fftools\ffprobe.c,"
+static void print_dynamic_hdr10_plus(AVTextFormatContext *tfc, const AVDynamicHDRPlus *metadata)
+{",0
+519,print_dynamic_hdr_vivid,fftools\ffprobe.c,"
+static void print_dynamic_hdr_vivid(AVTextFormatContext *tfc, const AVDynamicHDRVivid *metadata)
+{",0
+520,print_ambient_viewing_environment,fftools\ffprobe.c,"
+static void print_ambient_viewing_environment(AVTextFormatContext *tfc,
+                                              const AVAmbientViewingEnvironment *env)
+{",0
+521,print_film_grain_params,fftools\ffprobe.c,"
+static void print_film_grain_params(AVTextFormatContext *tfc,
+                                    const AVFilmGrainParams *fgp)
+{",0
+522,print_pkt_side_data,fftools\ffprobe.c,"
+static void print_pkt_side_data(AVTextFormatContext *tfc,
+                                AVCodecParameters *par,
+                                const AVPacketSideData *sd,
+                                SectionID id_data)
+{",0
+523,print_private_data,fftools\ffprobe.c,"
+static void print_private_data(AVTextFormatContext *tfc, void *priv_data)
+{",0
+524,print_pixel_format,fftools\ffprobe.c,"
+static void print_pixel_format(AVTextFormatContext *tfc, enum AVPixelFormat pix_fmt)
+{",0
+525,print_color_range,fftools\ffprobe.c,"
+static void print_color_range(AVTextFormatContext *tfc, enum AVColorRange color_range)
+{",0
+526,print_color_space,fftools\ffprobe.c,"
+static void print_color_space(AVTextFormatContext *tfc, enum AVColorSpace color_space)
+{",0
+527,print_primaries,fftools\ffprobe.c,"
+static void print_primaries(AVTextFormatContext *tfc, enum AVColorPrimaries color_primaries)
+{",0
+528,print_color_trc,fftools\ffprobe.c,"
+static void print_color_trc(AVTextFormatContext *tfc, enum AVColorTransferCharacteristic color_trc)
+{",0
+529,print_chroma_location,fftools\ffprobe.c,"
+static void print_chroma_location(AVTextFormatContext *tfc, enum AVChromaLocation chroma_location)
+{",0
+530,print_alpha_mode,fftools\ffprobe.c,"
+static void print_alpha_mode(AVTextFormatContext *tfc, enum AVAlphaMode alpha_mode)
+{",0
+531,clear_log,fftools\ffprobe.c,"
+static void clear_log(int need_lock)
+{",0
+532,show_log,fftools\ffprobe.c,"
+static int show_log(AVTextFormatContext *tfc, int section_ids, int section_id, int log_level)
+{",0
+533,show_packet,fftools\ffprobe.c,"
+static void show_packet(AVTextFormatContext *tfc, InputFile *ifile, AVPacket *pkt, int packet_idx)
+{",0
+534,show_subtitle,fftools\ffprobe.c,"
+static void show_subtitle(AVTextFormatContext *tfc, AVSubtitle *sub, AVStream *stream,
+                          AVFormatContext *fmt_ctx)
+{",0
+535,print_frame_side_data,fftools\ffprobe.c,"
+static void print_frame_side_data(AVTextFormatContext *tfc,
+                                  const AVFrame *frame,
+                                  const AVStream *stream)
+{",0
+536,show_frame,fftools\ffprobe.c,"
+static void show_frame(AVTextFormatContext *tfc, AVFrame *frame, AVStream *stream,
+                       AVFormatContext *fmt_ctx)
+{",0
+537,log_read_interval,fftools\ffprobe.c,"
+static void log_read_interval(const ReadInterval *interval, void *log_ctx, int log_level)
+{",0
+538,read_interval_packets,fftools\ffprobe.c,"
+static int read_interval_packets(AVTextFormatContext *tfc, InputFile *ifile,
+                                 const ReadInterval *interval, int64_t *cur_ts)
+{",0
+539,read_packets,fftools\ffprobe.c,"
+static int read_packets(AVTextFormatContext *tfc, InputFile *ifile)
+{",0
+540,print_dispositions,fftools\ffprobe.c,"
+static void print_dispositions(AVTextFormatContext *tfc, uint32_t disposition, SectionID section_id)
+{",0
+541,show_stream,fftools\ffprobe.c,"
+static int show_stream(AVTextFormatContext *tfc, AVFormatContext *fmt_ctx, int stream_idx, InputStream *ist, int container)
+{",0
+542,show_streams,fftools\ffprobe.c,"
+static int show_streams(AVTextFormatContext *tfc, InputFile *ifile)
+{",0
+543,show_program,fftools\ffprobe.c,"
+static int show_program(AVTextFormatContext *tfc, InputFile *ifile, AVProgram *program)
+{",0
+544,show_programs,fftools\ffprobe.c,"
+static int show_programs(AVTextFormatContext *tfc, InputFile *ifile)
+{",0
+545,print_tile_grid_params,fftools\ffprobe.c,"
+static void print_tile_grid_params(AVTextFormatContext *tfc, const AVStreamGroup *stg,
+                                   const AVStreamGroupTileGrid *tile_grid)
+{",0
+546,print_iamf_param_definition,fftools\ffprobe.c,"
+static void print_iamf_param_definition(AVTextFormatContext *tfc, const char *name,
+                                        const AVIAMFParamDefinition *param, SectionID section_id)
+{",0
+547,print_iamf_audio_element_params,fftools\ffprobe.c,"
+static void print_iamf_audio_element_params(AVTextFormatContext *tfc, const AVStreamGroup *stg,
+                                            const AVIAMFAudioElement *audio_element)
+{",0
+548,print_iamf_submix_params,fftools\ffprobe.c,"
+static void print_iamf_submix_params(AVTextFormatContext *tfc, const AVIAMFSubmix *submix)
+{",0
+549,print_iamf_mix_presentation_params,fftools\ffprobe.c,"
+static void print_iamf_mix_presentation_params(AVTextFormatContext *tfc, const AVStreamGroup *stg,
+                                               const AVIAMFMixPresentation *mix_presentation)
+{",0
+550,print_stream_group_params,fftools\ffprobe.c,"
+static void print_stream_group_params(AVTextFormatContext *tfc, AVStreamGroup *stg)
+{",0
+551,show_stream_group,fftools\ffprobe.c,"
+static int show_stream_group(AVTextFormatContext *tfc, InputFile *ifile, AVStreamGroup *stg)
+{",0
+552,show_stream_groups,fftools\ffprobe.c,"
+static int show_stream_groups(AVTextFormatContext *tfc, InputFile *ifile)
+{",0
+553,show_chapters,fftools\ffprobe.c,"
+static int show_chapters(AVTextFormatContext *tfc, InputFile *ifile)
+{",0
+554,show_format,fftools\ffprobe.c,"
+static int show_format(AVTextFormatContext *tfc, InputFile *ifile)
+{",0
+555,show_error,fftools\ffprobe.c,"
+static void show_error(AVTextFormatContext *tfc, int err)
+{",0
+556,get_decoder_by_name,fftools\ffprobe.c,"
+static int get_decoder_by_name(const char *codec_name, const AVCodec **codec)
+{",0
+557,set_decoders,fftools\ffprobe.c,"
+static int set_decoders(AVFormatContext *fmt_ctx)
+{",0
+558,open_input_file,fftools\ffprobe.c,"
+static int open_input_file(InputFile *ifile, const char *filename,
+                           const char *print_filename)
+{",0
+559,close_input_file,fftools\ffprobe.c,"
+static void close_input_file(InputFile *ifile)
+{",0
+560,probe_file,fftools\ffprobe.c,"
+static int probe_file(AVTextFormatContext *tfc, const char *filename,
+                      const char *print_filename)
+{",0
+561,show_usage,fftools\ffprobe.c,"
+static void show_usage(void)
+{",0
+562,ffprobe_show_program_version,fftools\ffprobe.c,"
+static void ffprobe_show_program_version(AVTextFormatContext *tfc)
+{",0
+563,ffprobe_show_library_versions,fftools\ffprobe.c,"
+static void ffprobe_show_library_versions(AVTextFormatContext *tfc)
+{",0
+564,ffprobe_show_pixel_formats,fftools\ffprobe.c,"
+static void ffprobe_show_pixel_formats(AVTextFormatContext *tfc)
+{",0
+565,opt_show_optional_fields,fftools\ffprobe.c,"
+static int opt_show_optional_fields(void *optctx, const char *opt, const char *arg)
+{",0
+566,opt_format,fftools\ffprobe.c,"
+static int opt_format(void *optctx, const char *opt, const char *arg)
+{",0
+567,mark_section_show_entries,fftools\ffprobe.c,"
+static inline void mark_section_show_entries(SectionID section_id,
+                                             int show_all_entries, AVDictionary *entries)
+{",0
+568,match_section,fftools\ffprobe.c,"
+static int match_section(const char *section_name,
+                         int show_all_entries, AVDictionary *entries)
+{",0
+569,opt_show_entries,fftools\ffprobe.c,"
+static int opt_show_entries(void *optctx, const char *opt, const char *arg)
+{",0
+570,opt_input_file,fftools\ffprobe.c,"
+static int opt_input_file(void *optctx, const char *arg)
+{",0
+571,opt_input_file_i,fftools\ffprobe.c,"
+static int opt_input_file_i(void *optctx, const char *opt, const char *arg)
+{",0
+572,opt_output_file_o,fftools\ffprobe.c,"
+static int opt_output_file_o(void *optctx, const char *opt, const char *arg)
+{",0
+573,opt_print_filename,fftools\ffprobe.c,"
+static int opt_print_filename(void *optctx, const char *opt, const char *arg)
+{",0
+574,show_help_default,fftools\ffprobe.c,"
+void show_help_default(const char *opt, const char *arg)
+{",0
+575,parse_read_interval,fftools\ffprobe.c,"
+static int parse_read_interval(const char *interval_spec,
+                               ReadInterval *interval)
+{",0
+576,parse_read_intervals,fftools\ffprobe.c,"
+static int parse_read_intervals(const char *intervals_spec)
+{",0
+577,opt_read_intervals,fftools\ffprobe.c,"
+static int opt_read_intervals(void *optctx, const char *opt, const char *arg)
+{",0
+578,opt_pretty,fftools\ffprobe.c,"
+static int opt_pretty(void *optctx, const char *opt, const char *arg)
+{",0
+579,print_section,fftools\ffprobe.c,"
+static void print_section(SectionID id, int level)
+{",0
+580,opt_sections,fftools\ffprobe.c,"
+static int opt_sections(void *optctx, const char *opt, const char *arg)
+{",0
+581,opt_codec,fftools\ffprobe.c,"
+static int opt_codec(void *optctx, const char *opt, const char *arg)
+{",0
+582,opt_show_versions,fftools\ffprobe.c,"
+static int opt_show_versions(void *optctx, const char *opt, const char *arg)
+{",0
+583,check_section_show_entries,fftools\ffprobe.c,"
+static inline int check_section_show_entries(int section_id)
+{",0
+584,main,fftools\ffprobe.c,"
+int main(int argc, char **argv)
+{",0
+585,show_license,fftools\opt_common.c,"
+int show_license(void *optctx, const char *opt, const char *arg)
+{",0
+586,print_all_libs_info,fftools\opt_common.c,"
+static void print_all_libs_info(int flags, int level)
+{",0
+587,print_program_info,fftools\opt_common.c,"
+static void print_program_info(int flags, int level)
+{",0
+588,print_buildconf,fftools\opt_common.c,"
+static void print_buildconf(int flags, int level)
+{",0
+589,show_banner,fftools\opt_common.c,"
+void show_banner(int argc, char **argv, const OptionDef *options)
+{",0
+590,show_version,fftools\opt_common.c,"
+int show_version(void *optctx, const char *opt, const char *arg)
+{",0
+591,show_buildconf,fftools\opt_common.c,"
+int show_buildconf(void *optctx, const char *opt, const char *arg)
+{",0
+592,print_codec,fftools\opt_common.c,"
+static void print_codec(const AVCodec *c)
+{",0
+593,show_help_codec,fftools\opt_common.c,"
+static void show_help_codec(const char *name, int encoder)
+{",0
+594,show_help_demuxer,fftools\opt_common.c,"
+static void show_help_demuxer(const char *name)
+{",0
+595,show_help_protocol,fftools\opt_common.c,"
+static void show_help_protocol(const char *name)
+{",0
+596,show_help_muxer,fftools\opt_common.c,"
+static void show_help_muxer(const char *name)
+{",0
+597,show_help_filter,fftools\opt_common.c,"
+static void show_help_filter(const char *name)
+{",0
+598,show_help_bsf,fftools\opt_common.c,"
+static void show_help_bsf(const char *name)
+{",0
+599,show_help,fftools\opt_common.c,"
+int show_help(void *optctx, const char *opt, const char *arg)
+{",0
+600,print_codecs_for_id,fftools\opt_common.c,"
+static void print_codecs_for_id(enum AVCodecID id, int encoder)
+{",0
+601,compare_codec_desc,fftools\opt_common.c,"
+static int compare_codec_desc(const void *a, const void *b)
+{",0
+602,get_codecs_sorted,fftools\opt_common.c,"
+static int get_codecs_sorted(const AVCodecDescriptor ***rcodecs)
+{",0
+603,get_media_type_char,fftools\opt_common.c,"
+static char get_media_type_char(enum AVMediaType type)
+{",0
+604,show_codecs,fftools\opt_common.c,"
+int show_codecs(void *optctx, const char *opt, const char *arg)
+{",0
+605,print_codecs,fftools\opt_common.c,"
+static int print_codecs(int encoder)
+{",0
+606,show_decoders,fftools\opt_common.c,"
+int show_decoders(void *optctx, const char *opt, const char *arg)
+{",0
+607,show_encoders,fftools\opt_common.c,"
+int show_encoders(void *optctx, const char *opt, const char *arg)
+{",0
+608,show_bsfs,fftools\opt_common.c,"
+int show_bsfs(void *optctx, const char *opt, const char *arg)
+{",0
+609,show_filters,fftools\opt_common.c,"
+int show_filters(void *optctx, const char *opt, const char *arg)
+{",0
+610,is_device,fftools\opt_common.c,"
+static int is_device(const AVClass *avclass)
+{",0
+611,show_formats_devices,fftools\opt_common.c,"
+static int show_formats_devices(void *optctx, const char *opt, const char *arg, int device_only, int muxdemuxers)
+{",0
+612,show_formats,fftools\opt_common.c,"
+int show_formats(void *optctx, const char *opt, const char *arg)
+{",0
+613,show_muxers,fftools\opt_common.c,"
+int show_muxers(void *optctx, const char *opt, const char *arg)
+{",0
+614,show_demuxers,fftools\opt_common.c,"
+int show_demuxers(void *optctx, const char *opt, const char *arg)
+{",0
+615,show_devices,fftools\opt_common.c,"
+int show_devices(void *optctx, const char *opt, const char *arg)
+{",0
+616,show_protocols,fftools\opt_common.c,"
+int show_protocols(void *optctx, const char *opt, const char *arg)
+{",0
+617,show_colors,fftools\opt_common.c,"
+int show_colors(void *optctx, const char *opt, const char *arg)
+{",0
+618,show_pix_fmts,fftools\opt_common.c,"
+int show_pix_fmts(void *optctx, const char *opt, const char *arg)
+{",0
+619,show_layouts,fftools\opt_common.c,"
+int show_layouts(void *optctx, const char *opt, const char *arg)
+{",0
+620,show_sample_fmts,fftools\opt_common.c,"
+int show_sample_fmts(void *optctx, const char *opt, const char *arg)
+{",0
+621,show_dispositions,fftools\opt_common.c,"
+int show_dispositions(void *optctx, const char *opt, const char *arg)
+{",0
+622,opt_cpuflags,fftools\opt_common.c,"
+int opt_cpuflags(void *optctx, const char *opt, const char *arg)
+{",0
+623,opt_cpucount,fftools\opt_common.c,"
+int opt_cpucount(void *optctx, const char *opt, const char *arg)
+{",0
+624,expand_filename_template,fftools\opt_common.c,"
+static void expand_filename_template(AVBPrint *bp, const char *template,
+                                     struct tm *tm)
+{",0
+625,log_callback_report,fftools\opt_common.c,"
+static void log_callback_report(void *ptr, int level, const char *fmt, va_list vl)
+{",0
+626,init_report,fftools\opt_common.c,"
+int init_report(const char *env, FILE **file)
+{",0
+627,opt_report,fftools\opt_common.c,"
+int opt_report(void *optctx, const char *opt, const char *arg)
+{",0
+628,opt_max_alloc,fftools\opt_common.c,"
+int opt_max_alloc(void *optctx, const char *opt, const char *arg)
+{",0
+629,opt_loglevel,fftools\opt_common.c,"
+int opt_loglevel(void *optctx, const char *opt, const char *arg)
+{",0
+630,print_device_list,fftools\opt_common.c,"
+static void print_device_list(const AVDeviceInfoList *device_list)
+{",0
+631,print_device_sources,fftools\opt_common.c,"
+static int print_device_sources(const AVInputFormat *fmt, AVDictionary *opts)
+{",0
+632,print_device_sinks,fftools\opt_common.c,"
+static int print_device_sinks(const AVOutputFormat *fmt, AVDictionary *opts)
+{",0
+633,show_sinks_sources_parse_arg,fftools\opt_common.c,"
+static int show_sinks_sources_parse_arg(const char *arg, char **dev, AVDictionary **opts)
+{",0
+634,show_sources,fftools\opt_common.c,"
+int show_sources(void *optctx, const char *opt, const char *arg)
+{",0
+635,show_sinks,fftools\opt_common.c,"
+int show_sinks(void *optctx, const char *opt, const char *arg)
+{",0
+636,frame_end,fftools\sync_queue.c,"
+static int64_t frame_end(const SyncQueue *sq, SyncQueueFrame frame, int nb_samples)
+{",1
+637,frame_samples,fftools\sync_queue.c,"
+static int frame_samples(const SyncQueue *sq, SyncQueueFrame frame)
+{",1
+638,frame_null,fftools\sync_queue.c,"
+static int frame_null(const SyncQueue *sq, SyncQueueFrame frame)
+{",1
+639,tb_update,fftools\sync_queue.c,"
+static void tb_update(const SyncQueue *sq, SyncQueueStream *st,
+                      const SyncQueueFrame frame)
+{",1
+640,finish_stream,fftools\sync_queue.c,"
+static void finish_stream(SyncQueue *sq, unsigned int stream_idx)
+{",1
+641,queue_head_update,fftools\sync_queue.c,"
+static void queue_head_update(SyncQueue *sq)
+{",1
+642,stream_update_ts,fftools\sync_queue.c,"
+static void stream_update_ts(SyncQueue *sq, unsigned int stream_idx, int64_t ts)
+{",1
+643,overflow_heartbeat,fftools\sync_queue.c,"
+static int overflow_heartbeat(SyncQueue *sq, int stream_idx)
+{",1
+644,sq_send,fftools\sync_queue.c,"
+int sq_send(SyncQueue *sq, unsigned int stream_idx, SyncQueueFrame frame)
+{",1
+645,offset_audio,fftools\sync_queue.c,"
+static void offset_audio(AVFrame *f, int nb_samples)
+{",1
+646,frame_is_aligned,fftools\sync_queue.c,"
+static int frame_is_aligned(const SyncQueue *sq, const AVFrame *frame)
+{",1
+647,receive_samples,fftools\sync_queue.c,"
+static int receive_samples(SyncQueue *sq, SyncQueueStream *st,
+                           AVFrame *dst, int nb_samples)
+{",1
+648,receive_for_stream,fftools\sync_queue.c,"
+static int receive_for_stream(SyncQueue *sq, unsigned int stream_idx,
+                              SyncQueueFrame frame)
+{",1
+649,receive_internal,fftools\sync_queue.c,"
+static int receive_internal(SyncQueue *sq, int stream_idx, SyncQueueFrame frame)
+{",1
+650,sq_receive,fftools\sync_queue.c,"
+int sq_receive(SyncQueue *sq, int stream_idx, SyncQueueFrame frame)
+{",1
+651,sq_add_stream,fftools\sync_queue.c,"
+int sq_add_stream(SyncQueue *sq, int limiting)
+{",1
+652,sq_limit_frames,fftools\sync_queue.c,"
+void sq_limit_frames(SyncQueue *sq, unsigned int stream_idx, uint64_t frames)
+{",1
+653,sq_frame_samples,fftools\sync_queue.c,"
+void sq_frame_samples(SyncQueue *sq, unsigned int stream_idx,
+                      int frame_samples)
+{",1
+654,sq_free,fftools\sync_queue.c,"
+void sq_free(SyncQueue **psq)
+{",1
+655,tq_free,fftools\thread_queue.c,"
+void tq_free(ThreadQueue **ptq)
+{",1
+656,tq_send,fftools\thread_queue.c,"
+int tq_send(ThreadQueue *tq, unsigned int stream_idx, void *data)
+{",1
+657,receive_locked,fftools\thread_queue.c,"
+static int receive_locked(ThreadQueue *tq, int *stream_idx,
+                          void *data)
+{",1
+658,tq_receive,fftools\thread_queue.c,"
+int tq_receive(ThreadQueue *tq, int *stream_idx, void *data)
+{",1
+659,tq_send_finish,fftools\thread_queue.c,"
+void tq_send_finish(ThreadQueue *tq, unsigned int stream_idx)
+{",1
+660,tq_receive_finish,fftools\thread_queue.c,"
+void tq_receive_finish(ThreadQueue *tq, unsigned int stream_idx)
+{",1
+661,tq_choke,fftools\thread_queue.c,"
+void tq_choke(ThreadQueue *tq, int choked)
+{",1
+662,zero12v_decode_frame,libavcodec\012v.c,"
+static int zero12v_decode_frame(AVCodecContext *avctx, AVFrame *pic,
+                                int *got_frame, AVPacket *avpkt)
+{",0
+663,idct,libavcodec\4xm.c,"
+static void idct(int16_t block[64])
+{",0
+664,init_mv,libavcodec\4xm.c,"
+static void init_mv(FourXContext *f, int linesize)
+{",0
+665,mcdc,libavcodec\4xm.c,"
+static inline void mcdc(uint16_t *dst, const uint16_t *src, int log2w,
+                        int h, int stride, int scale, unsigned dc)
+{",0
+666,decode_p_block,libavcodec\4xm.c,"
+static int decode_p_block(FourXContext *f, uint16_t *dst, const uint16_t *src,
+                          int log2w, int log2h, int stride)
+{",0
+667,decode_p_frame,libavcodec\4xm.c,"
+static int decode_p_frame(FourXContext *f, const uint8_t *buf, int length)
+{",0
+668,decode_i_block,libavcodec\4xm.c,"
+static int decode_i_block(FourXContext *f, int16_t *block)
+{",0
+669,idct_put,libavcodec\4xm.c,"
+static inline void idct_put(FourXContext *f, int x, int y)
+{",0
+670,decode_i_mb,libavcodec\4xm.c,"
+static int decode_i_mb(FourXContext *f)
+{",0
+671,mix,libavcodec\4xm.c,"
+static int mix(int c0, int c1)
+{",0
+672,decode_i2_frame,libavcodec\4xm.c,"
+static int decode_i2_frame(FourXContext *f, const uint8_t *buf, int length)
+{",0
+673,decode_i_frame,libavcodec\4xm.c,"
+static int decode_i_frame(FourXContext *f, const uint8_t *buf, int length)
+{",0
+674,decode_frame,libavcodec\4xm.c,"
+static int decode_frame(AVCodecContext *avctx, AVFrame *picture,
+                        int *got_frame, AVPacket *avpkt)
+{",0
+675,decode_frame,libavcodec\8bps.c,"
+static int decode_frame(AVCodecContext *avctx, AVFrame *frame,
+                        int *got_frame, AVPacket *avpkt)
+{",0
+676,delta_decode,libavcodec\8svx.c,"
+static void delta_decode(uint8_t *dst, const uint8_t *src, int src_size,
+                         uint8_t *state, const int8_t *table)
+{",0
+677,eightsvx_decode_frame,libavcodec\8svx.c,"
+static int eightsvx_decode_frame(AVCodecContext *avctx, AVFrame *frame,
+                                 int *got_frame_ptr, AVPacket *avpkt)
+{",0
+678,to_meta_with_crop,libavcodec\a64multienc.c,"
+static void to_meta_with_crop(AVCodecContext *avctx,
+                              const AVFrame *p, int *dest)
+{",0
+679,render_charset,libavcodec\a64multienc.c,"
+static void render_charset(AVCodecContext *avctx, uint8_t *charset,
+                           uint8_t *colrammap)
+{",0
+680,a64_compress_colram,libavcodec\a64multienc.c,"
+static void a64_compress_colram(unsigned char *buf, int *charmap, uint8_t *colram)
+{",0
+681,a64multi_encode_frame,libavcodec\a64multienc.c,"
+static int a64multi_encode_frame(AVCodecContext *avctx, AVPacket *pkt,
+                                 const AVFrame *p, int *got_packet)
+{",0
+682,float,libavcodec\aaccoder.c,"
+typedef float (*quantize_and_encode_band_func)(struct AACEncContext *s, PutBitContext *pb,
+                                               const float *in, float *quant, const float *scaled,
+                                               int size, int scale_idx, int cb,
+                                               const float lambda, const float uplim,
+                                               int *bits, float *energy);
+
+/**
+ * Calculate rate distortion cost for quantizing with given code",0
+683,quantize_and_encode_band_cost_NONE,libavcodec\aaccoder.c,"
+static inline float quantize_and_encode_band_cost_NONE(struct AACEncContext *s, PutBitContext *pb,
+                                                const float *in, float *quant, const float *scaled,
+                                                int size, int scale_idx, int cb,
+                                                const float lambda, const float uplim,
+                                                int *bits, float *energy) {",0
+684,ff_quantize_and_encode_band_cost,libavcodec\aaccoder.c,"
+float ff_quantize_and_encode_band_cost(struct AACEncContext *s, PutBitContext *pb,
+                                       const float *in, float *quant, const float *scaled,
+                                       int size, int scale_idx, int cb,
+                                       const float lambda, const float uplim,
+                                       int *bits, float *energy)
+{",0
+685,quantize_and_encode_band,libavcodec\aaccoder.c,"
+static inline void quantize_and_encode_band(struct AACEncContext *s, PutBitContext *pb,
+                                            const float *in, float *out, int size, int scale_idx,
+                                            int cb, const float lambda, int rtz)
+{",0
+686,set_special_band_scalefactors,libavcodec\aaccoder.c,"
+static void set_special_band_scalefactors(AACEncContext *s, SingleChannelElement *sce)
+{",0
+687,search_for_quantizers_fast,libavcodec\aaccoder.c,"
+static void search_for_quantizers_fast(AVCodecContext *avctx, AACEncContext *s,
+                                       SingleChannelElement *sce,
+                                       const float lambda)
+{",0
+688,search_for_pns,libavcodec\aaccoder.c,"
+static void search_for_pns(AACEncContext *s, AVCodecContext *avctx, SingleChannelElement *sce)
+{",0
+689,mark_pns,libavcodec\aaccoder.c,"
+static void mark_pns(AACEncContext *s, AVCodecContext *avctx, SingleChannelElement *sce)
+{",0
+690,search_for_ms,libavcodec\aaccoder.c,"
+static void search_for_ms(AACEncContext *s, ChannelElement *cpe)
+{",0
+691,put_pce,libavcodec\aacenc.c,"
+static void put_pce(PutBitContext *pb, AVCodecContext *avctx)
+{",0
+692,put_audio_specific_config,libavcodec\aacenc.c,"
+static int put_audio_specific_config(AVCodecContext *avctx)
+{",0
+693,ff_quantize_band_cost_cache_init,libavcodec\aacenc.c,"
+void ff_quantize_band_cost_cache_init(struct AACEncContext *s)
+{",0
+694,apply_window_and_mdct,libavcodec\aacenc.c,"
+static void apply_window_and_mdct(AACEncContext *s, SingleChannelElement *sce,
+                                  float *audio)
+{",0
+695,put_ics_info,libavcodec\aacenc.c,"
+static void put_ics_info(AACEncContext *s, IndividualChannelStream *info)
+{",0
+696,encode_ms_info,libavcodec\aacenc.c,"
+static void encode_ms_info(PutBitContext *pb, ChannelElement *cpe)
+{",0
+697,adjust_frame_information,libavcodec\aacenc.c,"
+static void adjust_frame_information(ChannelElement *cpe, int chans)
+{",0
+698,apply_intensity_stereo,libavcodec\aacenc.c,"
+static void apply_intensity_stereo(ChannelElement *cpe)
+{",0
+699,apply_mid_side_stereo,libavcodec\aacenc.c,"
+static void apply_mid_side_stereo(ChannelElement *cpe)
+{",0
+700,encode_band_info,libavcodec\aacenc.c,"
+static void encode_band_info(AACEncContext *s, SingleChannelElement *sce)
+{",0
+701,encode_scale_factors,libavcodec\aacenc.c,"
+static void encode_scale_factors(AVCodecContext *avctx, AACEncContext *s,
+                                 SingleChannelElement *sce)
+{",0
+702,encode_pulses,libavcodec\aacenc.c,"
+static void encode_pulses(AACEncContext *s, Pulse *pulse)
+{",0
+703,encode_spectral_coeffs,libavcodec\aacenc.c,"
+static void encode_spectral_coeffs(AACEncContext *s, SingleChannelElement *sce)
+{",0
+704,avoid_clipping,libavcodec\aacenc.c,"
+static void avoid_clipping(AACEncContext *s, SingleChannelElement *sce)
+{",0
+705,encode_individual_channel,libavcodec\aacenc.c,"
+static int encode_individual_channel(AVCodecContext *avctx, AACEncContext *s,
+                                     SingleChannelElement *sce,
+                                     int common_window)
+{",0
+706,put_bitstream_info,libavcodec\aacenc.c,"
+static void put_bitstream_info(AACEncContext *s, const char *name)
+{",0
+707,copy_input_samples,libavcodec\aacenc.c,"
+static void copy_input_samples(AACEncContext *s, const AVFrame *frame)
+{",0
+708,aac_encode_frame,libavcodec\aacenc.c,"
+static int aac_encode_frame(AVCodecContext *avctx, AVPacket *avpkt,
+                            const AVFrame *frame, int *got_packet_ptr)
+{",0
+709,ff_aac_search_for_is,libavcodec\aacenc_is.c,"
+void ff_aac_search_for_is(AACEncContext *s, AVCodecContext *avctx, ChannelElement *cpe)
+{",0
+710,compress_coeffs,libavcodec\aacenc_tns.c,"
+static inline int compress_coeffs(int *coef, int order, int c_bits)
+{",0
+711,ff_aac_encode_tns_info,libavcodec\aacenc_tns.c,"
+void ff_aac_encode_tns_info(AACEncContext *s, SingleChannelElement *sce)
+{",0
+712,ff_aac_apply_tns,libavcodec\aacenc_tns.c,"
+void ff_aac_apply_tns(AACEncContext *s, SingleChannelElement *sce)
+{",0
+713,quantize_coefs,libavcodec\aacenc_tns.c,"
+static inline void quantize_coefs(double *coef, int *idx, float *lpc, int order,
+                                  int c_bits)
+{",0
+714,ff_aac_search_for_tns,libavcodec\aacenc_tns.c,"
+void ff_aac_search_for_tns(AACEncContext *s, SingleChannelElement *sce)
+{",0
+715,ipdopd_reset,libavcodec\aacps.c,"
+static void ipdopd_reset(int8_t *ipd_hist, int8_t *opd_hist)
+{",0
+716,hybrid2_re,libavcodec\aacps.c,"
+static void hybrid2_re(INTFLOAT (*in)[2], INTFLOAT (*out)[32][2],
+                       const INTFLOAT filter[7], int len, int reverse)
+{",0
+717,hybrid6_cx,libavcodec\aacps.c,"
+static void hybrid6_cx(PSDSPContext *dsp, INTFLOAT (*in)[2], INTFLOAT (*out)[32][2],
+                       TABLE_CONST INTFLOAT (*filter)[8][2], int len)
+{",0
+718,hybrid4_8_12_cx,libavcodec\aacps.c,"
+static void hybrid4_8_12_cx(PSDSPContext *dsp,
+                            INTFLOAT (*in)[2], INTFLOAT (*out)[32][2],
+                            TABLE_CONST INTFLOAT (*filter)[8][2], int N, int len)
+{",0
+719,hybrid_analysis,libavcodec\aacps.c,"
+static void hybrid_analysis(PSDSPContext *dsp, INTFLOAT out[91][32][2],
+                            INTFLOAT in[5][44][2], INTFLOAT L[2][38][64],
+                            int is34, int len)
+{",0
+720,hybrid_synthesis,libavcodec\aacps.c,"
+static void hybrid_synthesis(PSDSPContext *dsp, INTFLOAT out[2][38][64],
+                             INTFLOAT in[91][32][2], int is34, int len)
+{",0
+721,map_idx_10_to_20,libavcodec\aacps.c,"
+static void map_idx_10_to_20(int8_t *par_mapped, const int8_t *par, int full)
+{",0
+722,map_idx_34_to_20,libavcodec\aacps.c,"
+static void map_idx_34_to_20(int8_t *par_mapped, const int8_t *par, int full)
+{",0
+723,map_val_34_to_20,libavcodec\aacps.c,"
+static void map_val_34_to_20(INTFLOAT par[PS_MAX_NR_IIDICC])
+{",0
+724,map_idx_10_to_34,libavcodec\aacps.c,"
+static void map_idx_10_to_34(int8_t *par_mapped, const int8_t *par, int full)
+{",0
+725,map_idx_20_to_34,libavcodec\aacps.c,"
+static void map_idx_20_to_34(int8_t *par_mapped, const int8_t *par, int full)
+{",0
+726,map_val_20_to_34,libavcodec\aacps.c,"
+static void map_val_20_to_34(INTFLOAT par[PS_MAX_NR_IIDICC])
+{",0
+727,decorrelation,libavcodec\aacps.c,"
+static void decorrelation(PSContext *ps, INTFLOAT (*out)[32][2], const INTFLOAT (*s)[32][2], int is34)
+{",0
+728,remap34,libavcodec\aacps.c,"
+static void remap34(int8_t (**p_par_mapped)[PS_MAX_NR_IIDICC],
+                    int8_t           (*par)[PS_MAX_NR_IIDICC],
+                    int num_par, int num_env, int full)
+{",0
+729,remap20,libavcodec\aacps.c,"
+static void remap20(int8_t (**p_par_mapped)[PS_MAX_NR_IIDICC],
+                    int8_t           (*par)[PS_MAX_NR_IIDICC],
+                    int num_par, int num_env, int full)
+{",0
+730,stereo_processing,libavcodec\aacps.c,"
+static void stereo_processing(PSContext *ps, INTFLOAT (*l)[32][2], INTFLOAT (*r)[32][2], int is34)
+{",0
+731,AAC_RENAME,libavcodec\aacps.c,"
+int AAC_RENAME(ff_ps_apply)(PSContext *ps, INTFLOAT L[2][38][64], INTFLOAT R[2][38][64], int top)
+{",0
+732,ps_add_squares_c,libavcodec\aacpsdsp_template.c,"
+static void ps_add_squares_c(INTFLOAT *restrict dst,
+                             const INTFLOAT (*src)[2], int n)
+{",0
+733,ps_mul_pair_single_c,libavcodec\aacpsdsp_template.c,"
+static void ps_mul_pair_single_c(INTFLOAT (*restrict dst)[2],
+                                 INTFLOAT (*src0)[2], INTFLOAT *src1,
+                                 int n)
+{",0
+734,ps_hybrid_analysis_c,libavcodec\aacpsdsp_template.c,"
+static void ps_hybrid_analysis_c(INTFLOAT (*restrict out)[2],
+                                 INTFLOAT (*in)[2],
+                                 const INTFLOAT (*filter)[8][2],
+                                 ptrdiff_t stride, int n)
+{",0
+735,ps_hybrid_analysis_ileave_c,libavcodec\aacpsdsp_template.c,"
+static void ps_hybrid_analysis_ileave_c(INTFLOAT (*restrict out)[32][2],
+                                        INTFLOAT L[2][38][64],
+                                        int i, int len)
+{",0
+736,ps_hybrid_synthesis_deint_c,libavcodec\aacpsdsp_template.c,"
+static void ps_hybrid_synthesis_deint_c(INTFLOAT out[2][38][64],
+                                        INTFLOAT (*restrict in)[32][2],
+                                        int i, int len)
+{",0
+737,ps_decorrelate_c,libavcodec\aacpsdsp_template.c,"
+static void ps_decorrelate_c(INTFLOAT (*out)[2], INTFLOAT (*delay)[2],
+                             INTFLOAT (*ap_delay)[PS_QMF_TIME_SLOTS + PS_MAX_AP_DELAY][2],
+                             const INTFLOAT phi_fract[2], const INTFLOAT (*Q_fract)[2],
+                             const INTFLOAT *transient_gain,
+                             INTFLOAT g_decay_slope,
+                             int len)
+{",0
+738,ps_stereo_interpolate_c,libavcodec\aacpsdsp_template.c,"
+static void ps_stereo_interpolate_c(INTFLOAT (*l)[2], INTFLOAT (*r)[2],
+                                    INTFLOAT h[2][4], INTFLOAT h_step[2][4],
+                                    int len)
+{",0
+739,ps_stereo_interpolate_ipdopd_c,libavcodec\aacpsdsp_template.c,"
+static void ps_stereo_interpolate_ipdopd_c(INTFLOAT (*l)[2], INTFLOAT (*r)[2],
+                                           INTFLOAT h[2][4], INTFLOAT h_step[2][4],
+                                           int len)
+{",0
+740,lame_calc_attack_threshold,libavcodec\aacpsy.c,"
+static float lame_calc_attack_threshold(int bitrate)
+{",0
+741,iir_filter,libavcodec\aacpsy.c,"
+static float iir_filter(int in, float state[2])
+{",0
+742,calc_bit_demand,libavcodec\aacpsy.c,"
+static int calc_bit_demand(AacPsyContext *ctx, float pe, int bits, int size,
+                           int short_window)
+{",0
+743,calc_pe_3gpp,libavcodec\aacpsy.c,"
+static float calc_pe_3gpp(AacPsyBand *band)
+{",0
+744,calc_reduction_3gpp,libavcodec\aacpsy.c,"
+static float calc_reduction_3gpp(float a, float desired_pe, float pe,
+                                 float active_lines)
+{",0
+745,calc_reduced_thr_3gpp,libavcodec\aacpsy.c,"
+static float calc_reduced_thr_3gpp(AacPsyBand *band, float min_snr,
+                                   float reduction)
+{",0
+746,calc_thr_3gpp,libavcodec\aacpsy.c,"
+static void calc_thr_3gpp(const FFPsyWindowInfo *wi, const int num_bands, AacPsyChannel *pch,
+                          const uint8_t *band_sizes, const float *coefs, const int cutoff)
+{",0
+747,psy_hp_filter,libavcodec\aacpsy.c,"
+static void psy_hp_filter(const float *firbuf, float *hpfsmpl, const float *psy_fir_coeffs)
+{",0
+748,psy_3gpp_analyze_channel,libavcodec\aacpsy.c,"
+static void psy_3gpp_analyze_channel(FFPsyContext *ctx, int channel,
+                                     const float *coefs, const FFPsyWindowInfo *wi)
+{",0
+749,psy_3gpp_analyze,libavcodec\aacpsy.c,"
+static void psy_3gpp_analyze(FFPsyContext *ctx, int channel,
+                                   const float **coeffs, const FFPsyWindowInfo *wi)
+{",0
+750,lame_apply_block_type,libavcodec\aacpsy.c,"
+static void lame_apply_block_type(AacPsyChannel *ctx, FFPsyWindowInfo *wi, int uselongblock)
+{",0
+751,psy_lame_window,libavcodec\aacpsy.c,"
+static FFPsyWindowInfo psy_lame_window(FFPsyContext *ctx, const float *audio,
+                                       const float *la, int channel, int prev_type)
+{",0
+752,ps_read_extension_data,libavcodec\aacps_common.c,"
+static int ps_read_extension_data(GetBitContext *gb, PSCommonContext *ps,
+                                  int ps_extension_id)
+{",0
+753,ff_ps_read_data,libavcodec\aacps_common.c,"
+int ff_ps_read_data(void *logctx, GetBitContext *gb_host,
+                    PSCommonContext *ps, int bits_left)
+{",0
+754,ARRAY_RENAME,libavcodec\aacps_tablegen_template.c,"
+void ARRAY_RENAME(3d_array) (const void *p, int b, int c, int d)
+{",0
+755,ARRAY_RENAME,libavcodec\aacps_tablegen_template.c,"
+void ARRAY_RENAME(4d_array) (const void *p, int a, int b, int c, int d)
+{",0
+756,main,libavcodec\aacps_tablegen_template.c,"
+int main(void)
+{",0
+757,aacsbr_func_ptr_init,libavcodec\aacsbr.c,"
+static void aacsbr_func_ptr_init(AACSBRContext *c);
+
+static void make_bands(int16_t* bands, int start, int stop, int num_bands)
+{",0
+758,sbr_dequant,libavcodec\aacsbr.c,"
+static void sbr_dequant(SpectralBandReplication *sbr, int id_aac)
+{",0
+759,sbr_hf_inverse_filter,libavcodec\aacsbr.c,"
+static void sbr_hf_inverse_filter(SBRDSPContext *dsp,
+                                  float (*alpha0)[2], float (*alpha1)[2],
+                                  const float X_low[32][40][2], int k0)
+{",0
+760,sbr_chirp,libavcodec\aacsbr.c,"
+static void sbr_chirp(SpectralBandReplication *sbr, SBRData *ch_data)
+{",0
+761,sbr_gain_calc,libavcodec\aacsbr.c,"
+static void sbr_gain_calc(SpectralBandReplication *sbr,
+                          SBRData *ch_data, const int e_a[2])
+{",0
+762,sbr_hf_assemble,libavcodec\aacsbr.c,"
+static void sbr_hf_assemble(float Y1[38][64][2],
+                            const float X_high[64][40][2],
+                            SpectralBandReplication *sbr, SBRData *ch_data,
+                            const int e_a[2])
+{",0
+763,fixed_log,libavcodec\aacsbr_fixed.c,"
+static int fixed_log(int x)
+{",0
+764,fixed_exp,libavcodec\aacsbr_fixed.c,"
+static int fixed_exp(int x)
+{",0
+765,make_bands,libavcodec\aacsbr_fixed.c,"
+static void make_bands(int16_t* bands, int start, int stop, int num_bands)
+{",0
+766,sbr_dequant,libavcodec\aacsbr_fixed.c,"
+static void sbr_dequant(SpectralBandReplication *sbr, int id_aac)
+{",0
+767,sbr_hf_inverse_filter,libavcodec\aacsbr_fixed.c,"
+static void sbr_hf_inverse_filter(SBRDSPContext *dsp,
+                                  int (*alpha0)[2], int (*alpha1)[2],
+                                  const int X_low[32][40][2], int k0)
+{",0
+768,sbr_chirp,libavcodec\aacsbr_fixed.c,"
+static void sbr_chirp(SpectralBandReplication *sbr, SBRData *ch_data)
+{",0
+769,sbr_gain_calc,libavcodec\aacsbr_fixed.c,"
+static void sbr_gain_calc(SpectralBandReplication *sbr,
+                          SBRData *ch_data, const int e_a[2])
+{",0
+770,sbr_hf_assemble,libavcodec\aacsbr_fixed.c,"
+static void sbr_hf_assemble(int Y1[38][64][2],
+                            const int X_high[64][40][2],
+                            SpectralBandReplication *sbr, SBRData *ch_data,
+                            const int e_a[2])
+{",0
+771,sbr_turnoff,libavcodec\aacsbr_template.c,"
+static void sbr_turnoff(SpectralBandReplication *sbr) {",0
+772,qsort_comparison_function_int16,libavcodec\aacsbr_template.c,"
+static int qsort_comparison_function_int16(const void *a, const void *b)
+{",0
+773,in_table_int16,libavcodec\aacsbr_template.c,"
+static inline int in_table_int16(const int16_t *table, int last_el, int16_t needle)
+{",0
+774,sbr_make_f_tablelim,libavcodec\aacsbr_template.c,"
+static void sbr_make_f_tablelim(SpectralBandReplication *sbr)
+{",0
+775,array_min_int16,libavcodec\aacsbr_template.c,"
+static int array_min_int16(const int16_t *array, int nel)
+{",0
+776,check_n_master,libavcodec\aacsbr_template.c,"
+static int check_n_master(AVCodecContext *avctx, int n_master, int bs_xover_band)
+{",0
+777,sbr_make_f_master,libavcodec\aacsbr_template.c,"
+static int sbr_make_f_master(AACDecContext *ac, SpectralBandReplication *sbr,
+                             SpectrumParameters *spectrum)
+{",0
+778,sbr_hf_calc_npatches,libavcodec\aacsbr_template.c,"
+static int sbr_hf_calc_npatches(AACDecContext *ac, SpectralBandReplication *sbr)
+{",0
+779,sbr_make_f_derived,libavcodec\aacsbr_template.c,"
+static int sbr_make_f_derived(AACDecContext *ac, SpectralBandReplication *sbr)
+{",0
+780,read_sbr_grid,libavcodec\aacsbr_template.c,"
+static int read_sbr_grid(AACDecContext *ac, SpectralBandReplication *sbr,
+                         GetBitContext *gb, SBRData *ch_data)
+{",0
+781,copy_sbr_grid,libavcodec\aacsbr_template.c,"
+static void copy_sbr_grid(SBRData *dst, const SBRData *src) {",0
+782,read_sbr_dtdf,libavcodec\aacsbr_template.c,"
+static void read_sbr_dtdf(SpectralBandReplication *sbr, GetBitContext *gb,
+                          SBRData *ch_data, int indep_flag)
+{",0
+783,read_sbr_invf,libavcodec\aacsbr_template.c,"
+static void read_sbr_invf(SpectralBandReplication *sbr, GetBitContext *gb,
+                          SBRData *ch_data)
+{",0
+784,read_sbr_envelope,libavcodec\aacsbr_template.c,"
+static int read_sbr_envelope(AACDecContext *ac, SpectralBandReplication *sbr, GetBitContext *gb,
+                             SBRData *ch_data, int ch)
+{",0
+785,read_sbr_noise,libavcodec\aacsbr_template.c,"
+static int read_sbr_noise(AACDecContext *ac, SpectralBandReplication *sbr, GetBitContext *gb,
+                           SBRData *ch_data, int ch)
+{",0
+786,read_sbr_extension,libavcodec\aacsbr_template.c,"
+static void read_sbr_extension(AACDecContext *ac, SpectralBandReplication *sbr,
+                               GetBitContext *gb,
+                               int bs_extension_id, int *num_bits_left)
+{",0
+787,read_sbr_single_channel_element,libavcodec\aacsbr_template.c,"
+static int read_sbr_single_channel_element(AACDecContext *ac,
+                                            SpectralBandReplication *sbr,
+                                            GetBitContext *gb)
+{",0
+788,read_sbr_channel_pair_element,libavcodec\aacsbr_template.c,"
+static int read_sbr_channel_pair_element(AACDecContext *ac,
+                                          SpectralBandReplication *sbr,
+                                          GetBitContext *gb)
+{",0
+789,sbr_reset,libavcodec\aacsbr_template.c,"
+static void sbr_reset(AACDecContext *ac, SpectralBandReplication *sbr)
+{",0
+790,AAC_RENAME,libavcodec\aacsbr_template.c,"
+int AAC_RENAME(ff_aac_sbr_decode_extension)(AACDecContext *ac, ChannelElement *che,
+                                            GetBitContext *gb_host, int crc,
+                                            int cnt, int id_aac)
+{",0
+791,copy_usac_default_header,libavcodec\aacsbr_template.c,"
+static void copy_usac_default_header(SpectralBandReplication *sbr,
+                                     AACUsacElemConfig *ue)
+{",0
+792,ff_aac_sbr_config_usac,libavcodec\aacsbr_template.c,"
+int ff_aac_sbr_config_usac(AACDecContext *ac, ChannelElement *che,
+                           AACUsacElemConfig *ue)
+{",0
+793,ff_aac_sbr_decode_usac_data,libavcodec\aacsbr_template.c,"
+int ff_aac_sbr_decode_usac_data(AACDecContext *ac, ChannelElement *che,
+                                AACUsacElemConfig *ue, GetBitContext *gb,
+                                int sbr_ch, int indep_flag)
+{",0
+794,sbr_qmf_analysis,libavcodec\aacsbr_template.c,"
+static void sbr_qmf_analysis(AVFixedDSPContext *dsp, AVTXContext *mdct,
+                             av_tx_fn mdct_fn,
+#else
+static void sbr_qmf_analysis(AVFloatDSPContext *dsp, AVTXContext *mdct,
+                             av_tx_fn mdct_fn,
+#endif /* USE_FIXED */
+                             SBRDSPContext *sbrdsp, const INTFLOAT *in, INTFLOAT *x,
+                             INTFLOAT z[320], INTFLOAT W[2][32][32][2], int buf_idx)
+{",0
+795,sbr_qmf_synthesis,libavcodec\aacsbr_template.c,"
+static void sbr_qmf_synthesis(AVTXContext *mdct, av_tx_fn mdct_fn,
+#if USE_FIXED
+                              SBRDSPContext *sbrdsp, AVFixedDSPContext *dsp,
+#else
+                              SBRDSPContext *sbrdsp, AVFloatDSPContext *dsp,
+#endif /* USE_FIXED */
+                              INTFLOAT *out, INTFLOAT X[2][38][64],
+                              INTFLOAT mdct_buf[2][64],
+                              INTFLOAT *v0, int *v_off, const unsigned int div)
+{",0
+796,sbr_lf_gen,libavcodec\aacsbr_template.c,"
+static int sbr_lf_gen(SpectralBandReplication *sbr,
+                      INTFLOAT X_low[32][40][2], const INTFLOAT W[2][32][32][2],
+                      int buf_idx)
+{",0
+797,sbr_hf_gen,libavcodec\aacsbr_template.c,"
+static int sbr_hf_gen(AACDecContext *ac, SpectralBandReplication *sbr,
+                      INTFLOAT X_high[64][40][2], const INTFLOAT X_low[32][40][2],
+                      const INTFLOAT (*alpha0)[2], const INTFLOAT (*alpha1)[2],
+                      const INTFLOAT bw_array[5], const uint8_t *t_env,
+                      int bs_num_env)
+{",0
+798,sbr_x_gen,libavcodec\aacsbr_template.c,"
+static int sbr_x_gen(SpectralBandReplication *sbr, INTFLOAT X[2][38][64],
+                     const INTFLOAT Y0[38][64][2], const INTFLOAT Y1[38][64][2],
+                     const INTFLOAT X_low[32][40][2], int ch)
+{",0
+799,sbr_mapping,libavcodec\aacsbr_template.c,"
+static int sbr_mapping(AACDecContext *ac, SpectralBandReplication *sbr,
+                        SBRData *ch_data, int e_a[2])
+{",0
+800,sbr_env_estimate,libavcodec\aacsbr_template.c,"
+static void sbr_env_estimate(AAC_FLOAT (*e_curr)[48], INTFLOAT X_high[64][40][2],
+                             SpectralBandReplication *sbr, SBRData *ch_data)
+{",0
+801,AAC_RENAME,libavcodec\aacsbr_template.c,"
+void AAC_RENAME(ff_aac_sbr_apply)(AACDecContext *ac, ChannelElement *che,
+                                  int id_aac, void *L_, void *R_)
+{",0
+802,aacsbr_func_ptr_init,libavcodec\aacsbr_template.c,"
+static void aacsbr_func_ptr_init(AACSBRContext *c)
+{",0
+803,ff_aac_ac3_parse,libavcodec\aac_ac3_parser.c,"
+int ff_aac_ac3_parse(AVCodecParserContext *s1,
+                     AVCodecContext *avctx,
+                     const uint8_t **poutbuf, int *poutbuf_size,
+                     const uint8_t *buf, int buf_size)
+{",0
+804,aac_sync,libavcodec\aac_parser.c,"
+static int aac_sync(uint64_t state, int *need_next_header, int *new_frame_start)
+{",0
+805,aasc_decode_frame,libavcodec\aasc.c,"
+static int aasc_decode_frame(AVCodecContext *avctx, AVFrame *rframe,
+                             int *got_frame, AVPacket *avpkt)
+{",0
+806,calc_lowcomp1,libavcodec\ac3.c,"
+static inline int calc_lowcomp1(int a, int b0, int b1, int c)
+{",0
+807,calc_lowcomp,libavcodec\ac3.c,"
+static inline int calc_lowcomp(int a, int b0, int b1, int bin)
+{",0
+808,ff_ac3_bit_alloc_calc_psd,libavcodec\ac3.c,"
+void ff_ac3_bit_alloc_calc_psd(int8_t *exp, int start, int end, int16_t *psd,
+                               int16_t *band_psd)
+{",0
+809,ff_ac3_bit_alloc_calc_mask,libavcodec\ac3.c,"
+int ff_ac3_bit_alloc_calc_mask(AC3BitAllocParameters *s, int16_t *band_psd,
+                               int start, int end, int fast_gain, int is_lfe,
+                               int dba_mode, int dba_nsegs, uint8_t *dba_offsets,
+                               uint8_t *dba_lengths, uint8_t *dba_values,
+                               int16_t *mask)
+{",0
+810,ac3_downmix,libavcodec\ac3dec.c,"
+static void ac3_downmix(AVCodecContext *avctx)
+{",0
+811,parse_frame_header,libavcodec\ac3dec.c,"
+static int parse_frame_header(AC3DecodeContext *s)
+{",0
+812,set_downmix_coeffs,libavcodec\ac3dec.c,"
+static int set_downmix_coeffs(AC3DecodeContext *s)
+{",0
+813,decode_exponents,libavcodec\ac3dec.c,"
+static int decode_exponents(AC3DecodeContext *s,
+                            GetBitContext *gbc, int exp_strategy, int ngrps,
+                            uint8_t absexp, int8_t *dexps)
+{",0
+814,calc_transform_coeffs_cpl,libavcodec\ac3dec.c,"
+static void calc_transform_coeffs_cpl(AC3DecodeContext *s)
+{",0
+815,ac3_decode_transform_coeffs_ch,libavcodec\ac3dec.c,"
+static void ac3_decode_transform_coeffs_ch(AC3DecodeContext *s, int ch_index, mant_groups *m)
+{",0
+816,remove_dithering,libavcodec\ac3dec.c,"
+static void remove_dithering(AC3DecodeContext *s) {",0
+817,decode_transform_coeffs_ch,libavcodec\ac3dec.c,"
+static inline void decode_transform_coeffs_ch(AC3DecodeContext *s, int blk,
+                                              int ch, mant_groups *m)
+{",0
+818,decode_transform_coeffs,libavcodec\ac3dec.c,"
+static inline void decode_transform_coeffs(AC3DecodeContext *s, int blk)
+{",0
+819,do_rematrixing,libavcodec\ac3dec.c,"
+static void do_rematrixing(AC3DecodeContext *s)
+{",0
+820,do_imdct,libavcodec\ac3dec.c,"
+static inline void do_imdct(AC3DecodeContext *s, int channels, int offset)
+{",0
+821,ac3_upmix_delay,libavcodec\ac3dec.c,"
+static void ac3_upmix_delay(AC3DecodeContext *s)
+{",0
+822,decode_band_structure,libavcodec\ac3dec.c,"
+static void decode_band_structure(GetBitContext *gbc, int blk, int eac3,
+                                  int ecpl, int start_subband, int end_subband,
+                                  const uint8_t *default_band_struct,
+                                  int *num_bands, uint8_t *band_sizes,
+                                  uint8_t *band_struct, int band_struct_size)
+{",0
+823,spx_strategy,libavcodec\ac3dec.c,"
+static inline int spx_strategy(AC3DecodeContext *s, int blk)
+{",0
+824,spx_coordinates,libavcodec\ac3dec.c,"
+static inline void spx_coordinates(AC3DecodeContext *s)
+{",0
+825,coupling_strategy,libavcodec\ac3dec.c,"
+static inline int coupling_strategy(AC3DecodeContext *s, int blk,
+                                    uint8_t *bit_alloc_stages)
+{",0
+826,coupling_coordinates,libavcodec\ac3dec.c,"
+static inline int coupling_coordinates(AC3DecodeContext *s, int blk)
+{",0
+827,decode_audio_block,libavcodec\ac3dec.c,"
+static int decode_audio_block(AC3DecodeContext *s, int blk, int offset)
+{",0
+828,ac3_decode_frame,libavcodec\ac3dec.c,"
+static int ac3_decode_frame(AVCodecContext *avctx, AVFrame *frame,
+                            int *got_frame_ptr, AVPacket *avpkt)
+{",0
+829,symmetric_dequant,libavcodec\ac3dec_data.c,"
+static inline int
+symmetric_dequant(int code, int levels)
+{",0
+830,scale_coefs,libavcodec\ac3dec_fixed.c,"
+static void scale_coefs (
+    int32_t *dst,
+    const int32_t *src,
+    int dynrng,
+    int len)
+{",0
+831,ac3_downmix_c_fixed16,libavcodec\ac3dec_fixed.c,"
+static void ac3_downmix_c_fixed16(int16_t **samples, int16_t **matrix,
+                                  int out_ch, int in_ch, int len)
+{",0
+832,ac3_exponent_min_c,libavcodec\ac3dsp.c,"
+static void ac3_exponent_min_c(uint8_t *exp, int num_reuse_blocks, int nb_coefs)
+{",0
+833,float_to_fixed24_c,libavcodec\ac3dsp.c,"
+static void float_to_fixed24_c(int32_t *dst, const float *src, size_t len)
+{",0
+834,ac3_bit_alloc_calc_bap_c,libavcodec\ac3dsp.c,"
+static void ac3_bit_alloc_calc_bap_c(int16_t *mask, int16_t *psd,
+                                     int start, int end,
+                                     int snr_offset, int floor,
+                                     const uint8_t *bap_tab, uint8_t *bap)
+{",0
+835,ac3_update_bap_counts_c,libavcodec\ac3dsp.c,"
+static void ac3_update_bap_counts_c(uint16_t mant_cnt[16], uint8_t *bap,
+                                    int len)
+{",0
+836,ac3_compute_mantissa_size_c,libavcodec\ac3dsp.c,"
+static int ac3_compute_mantissa_size_c(uint16_t mant_cnt[6][16])
+{",0
+837,ac3_extract_exponents_c,libavcodec\ac3dsp.c,"
+static void ac3_extract_exponents_c(uint8_t *exp, int32_t *coef, int nb_coefs)
+{",0
+838,ac3_sum_square_butterfly_int32_c,libavcodec\ac3dsp.c,"
+static void ac3_sum_square_butterfly_int32_c(int64_t sum[4],
+                                             const int32_t *coef0,
+                                             const int32_t *coef1,
+                                             int len)
+{",0
+839,ac3_sum_square_butterfly_float_c,libavcodec\ac3dsp.c,"
+static void ac3_sum_square_butterfly_float_c(float sum[4],
+                                             const float *coef0,
+                                             const float *coef1,
+                                             int len)
+{",0
+840,ac3_downmix_5_to_2_symmetric_c,libavcodec\ac3dsp.c,"
+static void ac3_downmix_5_to_2_symmetric_c(float **samples, float **matrix,
+                                           int len)
+{",0
+841,ac3_downmix_5_to_1_symmetric_c,libavcodec\ac3dsp.c,"
+static void ac3_downmix_5_to_1_symmetric_c(float **samples, float **matrix,
+                                           int len)
+{",0
+842,ac3_downmix_c,libavcodec\ac3dsp.c,"
+static void ac3_downmix_c(float **samples, float **matrix,
+                          int out_ch, int in_ch, int len)
+{",0
+843,ac3_downmix_5_to_2_symmetric_c_fixed,libavcodec\ac3dsp.c,"
+static void ac3_downmix_5_to_2_symmetric_c_fixed(int32_t **samples, int16_t **matrix,
+                                           int len)
+{",0
+844,ac3_downmix_5_to_1_symmetric_c_fixed,libavcodec\ac3dsp.c,"
+static void ac3_downmix_5_to_1_symmetric_c_fixed(int32_t **samples, int16_t **matrix,
+                                                 int len)
+{",0
+845,ac3_downmix_c_fixed,libavcodec\ac3dsp.c,"
+static void ac3_downmix_c_fixed(int32_t **samples, int16_t **matrix,
+                                int out_ch, int in_ch, int len)
+{",0
+846,ff_ac3dsp_downmix_fixed,libavcodec\ac3dsp.c,"
+void ff_ac3dsp_downmix_fixed(AC3DSPContext *c, int32_t **samples, int16_t **matrix,
+                             int out_ch, int in_ch, int len)
+{",0
+847,ff_ac3dsp_downmix,libavcodec\ac3dsp.c,"
+void ff_ac3dsp_downmix(AC3DSPContext *c, float **samples, float **matrix,
+                       int out_ch, int in_ch, int len)
+{",0
+848,validate_float_option,libavcodec\ac3enc.c,"
+static int validate_float_option(float v, const float *v_list, int v_list_size)
+{",0
+849,validate_mix_level,libavcodec\ac3enc.c,"
+static void validate_mix_level(void *log_ctx, const char *opt_name,
+                               float *opt_param, const float *list,
+                               int list_size, int default_value, int min_value,
+                               int *ctx_param)
+{",0
+850,ac3_validate_metadata,libavcodec\ac3enc.c,"
+static int ac3_validate_metadata(AC3EncodeContext *s)
+{",0
+851,ac3_adjust_frame_size,libavcodec\ac3enc.c,"
+static void ac3_adjust_frame_size(AC3EncodeContext *s)
+{",0
+852,ff_ac3_compute_coupling_strategy,libavcodec\ac3enc.c,"
+void ff_ac3_compute_coupling_strategy(AC3EncodeContext *s)
+{",0
+853,ac3_apply_rematrixing,libavcodec\ac3enc.c,"
+static void ac3_apply_rematrixing(AC3EncodeContext *s)
+{",0
+854,extract_exponents,libavcodec\ac3enc.c,"
+static void extract_exponents(AC3EncodeContext *s)
+{",0
+855,compute_exp_strategy,libavcodec\ac3enc.c,"
+static void compute_exp_strategy(AC3EncodeContext *s)
+{",0
+856,encode_exponents_blk_ch,libavcodec\ac3enc.c,"
+static void encode_exponents_blk_ch(uint8_t *exp, int nb_exps, int exp_strategy,
+                                    int cpl)
+{",0
+857,encode_exponents,libavcodec\ac3enc.c,"
+static void encode_exponents(AC3EncodeContext *s)
+{",0
+858,count_exponent_bits,libavcodec\ac3enc.c,"
+static int count_exponent_bits(AC3EncodeContext *s)
+{",0
+859,ac3_group_exponents,libavcodec\ac3enc.c,"
+static void ac3_group_exponents(AC3EncodeContext *s)
+{",0
+860,ac3_process_exponents,libavcodec\ac3enc.c,"
+static void ac3_process_exponents(AC3EncodeContext *s)
+{",0
+861,count_frame_bits_fixed,libavcodec\ac3enc.c,"
+static void count_frame_bits_fixed(AC3EncodeContext *s)
+{",0
+862,count_frame_bits,libavcodec\ac3enc.c,"
+static void count_frame_bits(AC3EncodeContext *s)
+{",0
+863,bit_alloc_masking,libavcodec\ac3enc.c,"
+static void bit_alloc_masking(AC3EncodeContext *s)
+{",0
+864,reset_block_bap,libavcodec\ac3enc.c,"
+static void reset_block_bap(AC3EncodeContext *s)
+{",0
+865,count_mantissa_bits_init,libavcodec\ac3enc.c,"
+static void count_mantissa_bits_init(uint16_t mant_cnt[AC3_MAX_BLOCKS][16])
+{",0
+866,count_mantissa_bits_update_ch,libavcodec\ac3enc.c,"
+static void count_mantissa_bits_update_ch(AC3EncodeContext *s, int ch,
+                                          uint16_t mant_cnt[AC3_MAX_BLOCKS][16],
+                                          int start, int end)
+{",0
+867,count_mantissa_bits,libavcodec\ac3enc.c,"
+static int count_mantissa_bits(AC3EncodeContext *s)
+{",0
+868,bit_alloc,libavcodec\ac3enc.c,"
+static int bit_alloc(AC3EncodeContext *s, int snr_offset)
+{",0
+869,cbr_bit_allocation,libavcodec\ac3enc.c,"
+static int cbr_bit_allocation(AC3EncodeContext *s)
+{",0
+870,ac3_compute_bit_allocation,libavcodec\ac3enc.c,"
+static int ac3_compute_bit_allocation(AC3EncodeContext *s)
+{",0
+871,sym_quant,libavcodec\ac3enc.c,"
+static inline int sym_quant(int c, int e, int levels)
+{",0
+872,asym_quant,libavcodec\ac3enc.c,"
+static inline int asym_quant(int c, int e, int qbits)
+{",0
+873,quantize_mantissas_blk_ch,libavcodec\ac3enc.c,"
+static void quantize_mantissas_blk_ch(AC3Mant *s, int32_t *fixed_coef,
+                                      uint8_t *exp, uint8_t *bap,
+                                      int16_t *qmant, int start_freq,
+                                      int end_freq)
+{",0
+874,ac3_quantize_mantissas,libavcodec\ac3enc.c,"
+static void ac3_quantize_mantissas(AC3EncodeContext *s)
+{",0
+875,ac3_output_frame_header,libavcodec\ac3enc.c,"
+static void ac3_output_frame_header(AC3EncodeContext *s, PutBitContext *pb)
+{",0
+876,output_audio_block,libavcodec\ac3enc.c,"
+static void output_audio_block(AC3EncodeContext *s, PutBitContext *pb, int blk)
+{",0
+877,output_frame_end,libavcodec\ac3enc.c,"
+static void output_frame_end(AC3EncodeContext *s, PutBitContext *pb)
+{",0
+878,ac3_output_frame,libavcodec\ac3enc.c,"
+static void ac3_output_frame(AC3EncodeContext *s, unsigned char *frame)
+{",0
+879,ff_ac3_encode_frame,libavcodec\ac3enc.c,"
+int ff_ac3_encode_frame(AVCodecContext *avctx, AVPacket *avpkt,
+                        const AVFrame *frame, int *got_packet_ptr)
+{",0
+880,dprint_options,libavcodec\ac3enc.c,"
+static void dprint_options(AC3EncodeContext *s)
+{",0
+881,sum_square_butterfly,libavcodec\ac3enc_fixed.c,"
+static void sum_square_butterfly(AC3EncodeContext *s, int64_t sum[4],
+                                 const int32_t *coef0, const int32_t *coef1,
+                                 int len)
+{",0
+882,clip_coefficients,libavcodec\ac3enc_fixed.c,"
+static void clip_coefficients(AudioDSPContext *adsp, int32_t *coef,
+                              unsigned int len)
+{",0
+883,calc_cpl_coord,libavcodec\ac3enc_fixed.c,"
+static CoefType calc_cpl_coord(CoefSumType energy_ch, CoefSumType energy_cpl)
+{",0
+884,scale_coefficients,libavcodec\ac3enc_float.c,"
+static void scale_coefficients(AC3EncodeContext *s)
+{",0
+885,clip_coefficients,libavcodec\ac3enc_float.c,"
+static void clip_coefficients(AudioDSPContext *adsp, float *coef,
+                              unsigned int len)
+{",0
+886,calc_cpl_coord,libavcodec\ac3enc_float.c,"
+static CoefType calc_cpl_coord(CoefSumType energy_ch, CoefSumType energy_cpl)
+{",0
+887,sum_square_butterfly,libavcodec\ac3enc_float.c,"
+static void sum_square_butterfly(AC3EncodeContext *s, float sum[4],
+                                 const float *coef0, const float *coef1,
+                                 int len)
+{",0
+888,apply_mdct,libavcodec\ac3enc_template.c,"
+static void apply_mdct(AC3EncodeContext *s, uint8_t * const *samples)
+{",0
+889,apply_channel_coupling,libavcodec\ac3enc_template.c,"
+static void apply_channel_coupling(AC3EncodeContext *s)
+{",0
+890,compute_rematrixing_strategy,libavcodec\ac3enc_template.c,"
+static void compute_rematrixing_strategy(AC3EncodeContext *s)
+{",0
+891,encode_frame,libavcodec\ac3enc_template.c,"
+static void encode_frame(AC3EncodeContext *s, uint8_t * const *samples)
+{",0
+892,ff_ac3_find_syncword,libavcodec\ac3_parser.c,"
+int ff_ac3_find_syncword(const uint8_t *buf, int buf_size)
+{",0
+893,ac3_parse_header,libavcodec\ac3_parser.c,"
+static int ac3_parse_header(GetBitContext *gbc, AC3HeaderInfo *hdr)
+{",0
+894,eac3_parse_header,libavcodec\ac3_parser.c,"
+static int eac3_parse_header(GetBitContext *gbc, AC3HeaderInfo *hdr)
+{",0
+895,ff_ac3_parse_header,libavcodec\ac3_parser.c,"
+int ff_ac3_parse_header(GetBitContext *gbc, AC3HeaderInfo *hdr)
+{",0
+896,avpriv_ac3_parse_header,libavcodec\ac3_parser.c,"
+int avpriv_ac3_parse_header(AC3HeaderInfo **phdr, const uint8_t *buf,
+                            size_t size)
+{",0
+897,av_ac3_parse_header,libavcodec\ac3_parser.c,"
+int av_ac3_parse_header(const uint8_t *buf, size_t size,
+                        uint8_t *bitstream_id, uint16_t *frame_size)
+{",0
+898,ac3_sync,libavcodec\ac3_parser.c,"
+static int ac3_sync(uint64_t state, int *need_next_header, int *new_frame_start)
+{",0
+899,avpriv_ac3_parse_header,libavcodec\ac3_parser.c,"
+int avpriv_ac3_parse_header(AC3HeaderInfo **phdr, const uint8_t *buf,
+                            size_t size)
+{",0
+900,av_ac3_parse_header,libavcodec\ac3_parser.c,"
+int av_ac3_parse_header(const uint8_t *buf, size_t size,
+                        uint8_t *bitstream_id, uint16_t *frame_size)
+{",0
+901,ff_acelp_interpolate,libavcodec\acelp_filters.c,"
+void ff_acelp_interpolate(int16_t* out, const int16_t* in,
+                          const int16_t* filter_coeffs, int precision,
+                          int frac_pos, int filter_length, int length)
+{",0
+902,ff_acelp_interpolatef,libavcodec\acelp_filters.c,"
+void ff_acelp_interpolatef(float *out, const float *in,
+                           const float *filter_coeffs, int precision,
+                           int frac_pos, int filter_length, int length)
+{",0
+903,ff_acelp_high_pass_filter,libavcodec\acelp_filters.c,"
+void ff_acelp_high_pass_filter(int16_t* out, int hpf_f[2],
+                               const int16_t* in, int length)
+{",0
+904,ff_acelp_apply_order_2_transfer_function,libavcodec\acelp_filters.c,"
+void ff_acelp_apply_order_2_transfer_function(float *out, const float *in,
+                                              const float zero_coeffs[2],
+                                              const float pole_coeffs[2],
+                                              float gain, float mem[2], int n)
+{",0
+905,ff_tilt_compensation,libavcodec\acelp_filters.c,"
+void ff_tilt_compensation(float *mem, float tilt, float *samples, int size)
+{",0
+906,ff_acelp_update_past_gain,libavcodec\acelp_pitch_delay.c,"
+void ff_acelp_update_past_gain(
+    int16_t* quant_energy,
+    int gain_corr_factor,
+    int log2_ma_pred_order,
+    int erasure)
+{",0
+907,ff_acelp_decode_gain_code,libavcodec\acelp_pitch_delay.c,"
+int16_t ff_acelp_decode_gain_code(
+    AudioDSPContext *adsp,
+    int gain_corr_factor,
+    const int16_t* fc_v,
+    int mr_energy,
+    const int16_t* quant_energy,
+    const int16_t* ma_prediction_coeff,
+    int subframe_size,
+    int ma_pred_order)
+{",0
+908,ff_amr_set_fixed_gain,libavcodec\acelp_pitch_delay.c,"
+float ff_amr_set_fixed_gain(float fixed_gain_factor, float fixed_mean_energy,
+                            float *prediction_error, float energy_mean,
+                            const float *pred_table)
+{",0
+909,ff_decode_pitch_lag,libavcodec\acelp_pitch_delay.c,"
+void ff_decode_pitch_lag(int *lag_int, int *lag_frac, int pitch_index,
+                         const int prev_lag_int, const int subframe,
+                         int third_as_first, int resolution)
+{",0
+910,ff_acelp_fc_pulse_per_track,libavcodec\acelp_vectors.c,"
+void ff_acelp_fc_pulse_per_track(
+        int16_t* fc_v,
+        const uint8_t *tab1,
+        const uint8_t *tab2,
+        int pulse_indexes,
+        int pulse_signs,
+        int pulse_count,
+        int bits)
+{",0
+911,ff_decode_10_pulses_35bits,libavcodec\acelp_vectors.c,"
+void ff_decode_10_pulses_35bits(const int16_t *fixed_index,
+                                AMRFixed *fixed_sparse,
+                                const uint8_t *gray_decode,
+                                int half_pulse_count, int bits)
+{",0
+912,ff_acelp_weighted_vector_sum,libavcodec\acelp_vectors.c,"
+void ff_acelp_weighted_vector_sum(
+        int16_t* out,
+        const int16_t *in_a,
+        const int16_t *in_b,
+        int16_t weight_coeff_a,
+        int16_t weight_coeff_b,
+        int16_t rounder,
+        int shift,
+        int length)
+{",0
+913,ff_weighted_vector_sumf,libavcodec\acelp_vectors.c,"
+void ff_weighted_vector_sumf(float *out, const float *in_a, const float *in_b,
+                             float weight_coeff_a, float weight_coeff_b, int length)
+{",0
+914,ff_adaptive_gain_control,libavcodec\acelp_vectors.c,"
+void ff_adaptive_gain_control(float *out, const float *in, float speech_energ,
+                              int size, float alpha, float *gain_mem)
+{",0
+915,ff_scale_vector_to_given_sum_of_squares,libavcodec\acelp_vectors.c,"
+void ff_scale_vector_to_given_sum_of_squares(float *out, const float *in,
+                                             float sum_of_squares, const int n)
+{",0
+916,ff_set_fixed_vector,libavcodec\acelp_vectors.c,"
+void ff_set_fixed_vector(float *out, const AMRFixed *in, float scale, int size)
+{",0
+917,ff_clear_fixed_vector,libavcodec\acelp_vectors.c,"
+void ff_clear_fixed_vector(float *out, const AMRFixed *in, int size)
+{",0
+918,adpcm_flush,libavcodec\adpcm.c,"
+static void adpcm_flush(AVCodecContext *avctx);
+
+static av_cold int adpcm_decode_init(AVCodecContext * avctx)
+{",0
+919,adpcm_agm_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_agm_expand_nibble(ADPCMChannelStatus *c, int8_t nibble)
+{",0
+920,adpcm_ima_escape_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_ima_escape_expand_nibble(ADPCMChannelStatus *c, int8_t nibble)
+{",0
+921,adpcm_ima_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_ima_expand_nibble(ADPCMChannelStatus *c, int8_t nibble, int shift)
+{",0
+922,adpcm_ima_alp_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_ima_alp_expand_nibble(ADPCMChannelStatus *c, int8_t nibble, int shift)
+{",0
+923,adpcm_ima_mtf_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_ima_mtf_expand_nibble(ADPCMChannelStatus *c, int nibble)
+{",0
+924,adpcm_ima_cunning_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_ima_cunning_expand_nibble(ADPCMChannelStatus *c, int8_t nibble)
+{",0
+925,adpcm_ima_wav_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_ima_wav_expand_nibble(ADPCMChannelStatus *c, GetBitContext *gb, int bps)
+{",0
+926,ff_adpcm_ima_qt_expand_nibble,libavcodec\adpcm.c,"
+int16_t ff_adpcm_ima_qt_expand_nibble(ADPCMChannelStatus *c, int nibble)
+{",0
+927,decode_adpcm_ima_hvqm2,libavcodec\adpcm.c,"
+static void decode_adpcm_ima_hvqm2(AVCodecContext *avctx, int16_t *outbuf, int samples_to_do,
+                                   int frame_format, GetByteContext *gb)
+{",0
+928,decode_adpcm_ima_hvqm4,libavcodec\adpcm.c,"
+static void decode_adpcm_ima_hvqm4(AVCodecContext *avctx, int16_t *outbuf, int samples_to_do,
+                                   int frame_format, GetByteContext *gb)
+{",0
+929,adpcm_ms_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_ms_expand_nibble(ADPCMChannelStatus *c, int nibble)
+{",0
+930,adpcm_ima_oki_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_ima_oki_expand_nibble(ADPCMChannelStatus *c, int nibble)
+{",0
+931,adpcm_ct_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_ct_expand_nibble(ADPCMChannelStatus *c, int8_t nibble)
+{",0
+932,adpcm_sbpro_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_sbpro_expand_nibble(ADPCMChannelStatus *c, int8_t nibble, int size, int shift)
+{",0
+933,adpcm_yamaha_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_yamaha_expand_nibble(ADPCMChannelStatus *c, uint8_t nibble)
+{",0
+934,adpcm_mtaf_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_mtaf_expand_nibble(ADPCMChannelStatus *c, uint8_t nibble)
+{",0
+935,adpcm_circus_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_circus_expand_nibble(ADPCMChannelStatus *c, uint8_t nibble)
+{",0
+936,adpcm_zork_expand_nibble,libavcodec\adpcm.c,"
+static inline int16_t adpcm_zork_expand_nibble(ADPCMChannelStatus *c, uint8_t nibble)
+{",0
+937,xa_decode,libavcodec\adpcm.c,"
+static int xa_decode(AVCodecContext *avctx, int16_t *out0, int16_t *out1,
+                     const uint8_t *in, ADPCMChannelStatus *left,
+                     ADPCMChannelStatus *right, int channels, int sample_offset)
+{",0
+938,adpcm_swf_decode,libavcodec\adpcm.c,"
+static void adpcm_swf_decode(AVCodecContext *avctx, const uint8_t *buf, int buf_size, int16_t *samples)
+{",0
+939,ff_adpcm_argo_expand_nibble,libavcodec\adpcm.c,"
+int16_t ff_adpcm_argo_expand_nibble(ADPCMChannelStatus *cs, int nibble, int shift, int flag)
+{",0
+940,adpcm_sanyo_expand3,libavcodec\adpcm.c,"
+static int adpcm_sanyo_expand3(ADPCMChannelStatus *c, int bits)
+{",0
+941,adpcm_sanyo_expand4,libavcodec\adpcm.c,"
+static int adpcm_sanyo_expand4(ADPCMChannelStatus *c, int bits)
+{",0
+942,adpcm_sanyo_expand5,libavcodec\adpcm.c,"
+static int adpcm_sanyo_expand5(ADPCMChannelStatus *c, int bits)
+{",0
+943,get_nb_samples,libavcodec\adpcm.c,"
+static int get_nb_samples(AVCodecContext *avctx, GetByteContext *gb,
+                          int buf_size, int *coded_samples, int *approx_nb_samples)
+{",0
+944,adpcm_decode_frame,libavcodec\adpcm.c,"
+static int adpcm_decode_frame(AVCodecContext *avctx, AVFrame *frame,
+                              int *got_frame_ptr, AVPacket *avpkt)
+{",0
+945,adpcm_ima_compress_sample,libavcodec\adpcmenc.c,"
+static inline uint8_t adpcm_ima_compress_sample(ADPCMChannelStatus *c,
+                                                int16_t sample)
+{",0
+946,adpcm_ima_alp_compress_sample,libavcodec\adpcmenc.c,"
+static inline uint8_t adpcm_ima_alp_compress_sample(ADPCMChannelStatus *c, int16_t sample)
+{",0
+947,adpcm_ima_qt_compress_sample,libavcodec\adpcmenc.c,"
+static inline uint8_t adpcm_ima_qt_compress_sample(ADPCMChannelStatus *c,
+                                                   int16_t sample)
+{",0
+948,adpcm_ms_compress_sample,libavcodec\adpcmenc.c,"
+static inline uint8_t adpcm_ms_compress_sample(ADPCMChannelStatus *c,
+                                               int16_t sample)
+{",0
+949,adpcm_yamaha_compress_sample,libavcodec\adpcmenc.c,"
+static inline uint8_t adpcm_yamaha_compress_sample(ADPCMChannelStatus *c,
+                                                   int16_t sample)
+{",0
+950,adpcm_compress_trellis,libavcodec\adpcmenc.c,"
+static void adpcm_compress_trellis(AVCodecContext *avctx,
+                                   const int16_t *samples, uint8_t *dst,
+                                   ADPCMChannelStatus *c, int n, int stride)
+{",0
+951,adpcm_argo_compress_nibble,libavcodec\adpcmenc.c,"
+static inline int adpcm_argo_compress_nibble(const ADPCMChannelStatus *cs, int16_t s,
+                                             int shift, int flag)
+{",0
+952,adpcm_argo_compress_block,libavcodec\adpcmenc.c,"
+static int64_t adpcm_argo_compress_block(ADPCMChannelStatus *cs, PutBitContext *pb,
+                                         const int16_t *samples, int nsamples,
+                                         int shift, int flag)
+{",0
+953,adpcm_encode_frame,libavcodec\adpcmenc.c,"
+static int adpcm_encode_frame(AVCodecContext *avctx, AVPacket *avpkt,
+                              const AVFrame *frame, int *got_packet_ptr)
+{",0
+954,ff_adts_header_parse,libavcodec\adts_header.c,"
+int ff_adts_header_parse(GetBitContext *gbc, AACADTSHeaderInfo *hdr)
+{",0
+955,ff_adts_header_parse_buf,libavcodec\adts_header.c,"
+int ff_adts_header_parse_buf(const uint8_t buf[AV_AAC_ADTS_HEADER_SIZE + AV_INPUT_BUFFER_PADDING_SIZE],
+                             AACADTSHeaderInfo *hdr)
+{",0
+956,av_adts_header_parse,libavcodec\adts_parser.c,"
+int av_adts_header_parse(const uint8_t *buf, uint32_t *samples, uint8_t *frames)
+{",0
+957,avpriv_adts_header_parse,libavcodec\adts_parser.c,"
+int avpriv_adts_header_parse(AACADTSHeaderInfo **phdr, const uint8_t *buf, size_t size)
+{",0
+958,ff_adx_calculate_coeffs,libavcodec\adx.c,"
+void ff_adx_calculate_coeffs(int cutoff, int sample_rate, int bits, int *coeff)
+{",0
+959,adx_decode_header,libavcodec\adxdec.c,"
+static int adx_decode_header(AVCodecContext *avctx, const uint8_t *buf,
+                             int bufsize, int *header_size, int *coeff)
+{",0
+960,adx_decode,libavcodec\adxdec.c,"
+static int adx_decode(ADXContext *c, int16_t *out, int offset,
+                      const uint8_t *in, int ch)
+{",0
+961,adx_decode_frame,libavcodec\adxdec.c,"
+static int adx_decode_frame(AVCodecContext *avctx, AVFrame *frame,
+                            int *got_frame_ptr, AVPacket *avpkt)
+{",0
+962,adx_encode,libavcodec\adxenc.c,"
+static void adx_encode(ADXContext *c, uint8_t *adx, const int16_t *wav,
+                       ADXChannelState *prev, int channels)
+{",0
+963,adx_encode_header,libavcodec\adxenc.c,"
+static int adx_encode_header(AVCodecContext *avctx, uint8_t *buf, int bufsize)
+{",0
+964,adx_encode_frame,libavcodec\adxenc.c,"
+static int adx_encode_frame(AVCodecContext *avctx, AVPacket *avpkt,
+                            const AVFrame *frame, int *got_packet_ptr)
+{",0
+965,adx_parse,libavcodec\adx_parser.c,"
+static int adx_parse(AVCodecParserContext *s1,
+                           AVCodecContext *avctx,
+                           const uint8_t **poutbuf, int *poutbuf_size,
+                           const uint8_t *buf, int buf_size)
+{",0
+966,read_code,libavcodec\agm.c,"
+static int read_code(GetBitContext *gb, int *oskip, int *level, int *map, int mode)
+{",0
+967,decode_intra_blocks,libavcodec\agm.c,"
+static int decode_intra_blocks(AGMContext *s, GetBitContext *gb,
+                               const int *quant_matrix, int *skip, int *dc_level)
+{",0
+968,decode_inter_blocks,libavcodec\agm.c,"
+static int decode_inter_blocks(AGMContext *s, GetBitContext *gb,
+                               const int *quant_matrix, int *skip,
+                               int *map)
+{",0
+969,decode_intra_block,libavcodec\agm.c,"
+static int decode_intra_block(AGMContext *s, GetBitContext *gb,
+                              const int *quant_matrix, int *skip, int *dc_level)
+{",0
+970,decode_intra_plane,libavcodec\agm.c,"
+static int decode_intra_plane(AGMContext *s, GetBitContext *gb, int size,
+                              const int *quant_matrix, AVFrame *frame,
+                              int plane)
+{",0
+971,decode_inter_block,libavcodec\agm.c,"
+static int decode_inter_block(AGMContext *s, GetBitContext *gb,
+                              const int *quant_matrix, int *skip,
+                              int *map)
+{",0
+972,decode_inter_plane,libavcodec\agm.c,"
+static int decode_inter_plane(AGMContext *s, GetBitContext *gb, int size,
+                              const int *quant_matrix, AVFrame *frame,
+                              AVFrame *prev, int plane)
+{",0
+973,compute_quant_matrix,libavcodec\agm.c,"
+static void compute_quant_matrix(AGMContext *s, double qscale)
+{",0
+974,decode_raw_intra_rgb,libavcodec\agm.c,"
+static int decode_raw_intra_rgb(AVCodecContext *avctx, GetByteContext *gbyte, AVFrame *frame)
+{",0
+975,decode_runlen_rgb,libavcodec\agm.c,"
+static int decode_runlen_rgb(AVCodecContext *avctx, GetByteContext *gbyte, AVFrame *frame)
+{",0
+976,decode_runlen,libavcodec\agm.c,"
+static int decode_runlen(AVCodecContext *avctx, GetByteContext *gbyte, AVFrame *frame)
+{",0
+977,decode_raw_intra,libavcodec\agm.c,"
+static int decode_raw_intra(AVCodecContext *avctx, GetByteContext *gbyte, AVFrame *frame)
+{",0
+978,decode_intra,libavcodec\agm.c,"
+static int decode_intra(AVCodecContext *avctx, GetBitContext *gb, AVFrame *frame)
+{",0
+979,decode_motion_vectors,libavcodec\agm.c,"
+static int decode_motion_vectors(AVCodecContext *avctx, GetBitContext *gb)
+{",0
+980,decode_inter,libavcodec\agm.c,"
+static int decode_inter(AVCodecContext *avctx, GetBitContext *gb,
+                        AVFrame *frame, AVFrame *prev)
+{",0
+981,get_tree_codes,libavcodec\agm.c,"
+static void get_tree_codes(uint32_t *codes, Node *nodes, int idx, uint32_t pfx, int bitpos)
+{",0
+982,make_new_tree,libavcodec\agm.c,"
+static int make_new_tree(const uint8_t *bitlens, uint32_t *codes)
+{",0
+983,build_huff,libavcodec\agm.c,"
+static int build_huff(const uint8_t *bitlen, VLC *vlc)
+{",0
+984,decode_huffman2,libavcodec\agm.c,"
+static int decode_huffman2(AVCodecContext *avctx, int header, int size)
+{",0
+985,decode_frame,libavcodec\agm.c,"
+static int decode_frame(AVCodecContext *avctx, AVFrame *frame,
+                        int *got_frame, AVPacket *avpkt)
+{",0
+986,ahx_parse,libavcodec\ahx_parser.c,"
+static int ahx_parse(AVCodecParserContext *s1,
+                     AVCodecContext *avctx,
+                     const uint8_t **poutbuf, int *poutbuf_size,
+                     const uint8_t *buf, int buf_size)
+{",0
+987,aic_decode_header,libavcodec\aic.c,"
+static int aic_decode_header(AICContext *ctx, const uint8_t *src, int size)
+{",0
+988,aic_decode_coeffs,libavcodec\aic.c,"
+static int aic_decode_coeffs(GetBitContext *gb, int16_t *dst,
+                             int band, int slice_width, int force_chroma)
+{",0
+989,recombine_block,libavcodec\aic.c,"
+static void recombine_block(int16_t *dst, const uint8_t *scan,
+                            int16_t **base, int16_t **ext)
+{",0
+990,recombine_block_il,libavcodec\aic.c,"
+static void recombine_block_il(int16_t *dst, const uint8_t *scan,
+                               int16_t **base, int16_t **ext,
+                               int block_no)
+{",0
+991,unquant_block,libavcodec\aic.c,"
+static void unquant_block(int16_t *block, int q, uint8_t *quant_matrix)
+{",0
+992,aic_decode_slice,libavcodec\aic.c,"
+static int aic_decode_slice(AICContext *ctx, int mb_x, int mb_y,
+                            const uint8_t *src, int src_size)
+{",0
+993,aic_decode_frame,libavcodec\aic.c,"
+static int aic_decode_frame(AVCodecContext *avctx, AVFrame *frame,
+                            int *got_frame, AVPacket *avpkt)
+{",0
+994,rice_decompress,libavcodec\alac.c,"
+static int rice_decompress(ALACContext *alac, int32_t *output_buffer,
+                            int nb_samples, int bps, int rice_history_mult)
+{",0
+995,sign_only,libavcodec\alac.c,"
+static inline int sign_only(int v)
+{",0
+996,lpc_prediction,libavcodec\alac.c,"
+static void lpc_prediction(int32_t *error_buffer, uint32_t *buffer_out,
+                           int nb_samples, int bps, int16_t *lpc_coefs,
+                           int lpc_order, int lpc_quant)
+{",0
+997,decode_element,libavcodec\alac.c,"
+static int decode_element(AVCodecContext *avctx, AVFrame *frame, int ch_index,
+                          int channels)
+{",0
+998,alac_decode_frame,libavcodec\alac.c,"
+static int alac_decode_frame(AVCodecContext *avctx, AVFrame *frame,
+                             int *got_frame_ptr, AVPacket *avpkt)
+{",0
+999,allocate_buffers,libavcodec\alac.c,"
+static int allocate_buffers(ALACContext *alac)
+{",0
+1000,alac_set_info,libavcodec\alac.c,"
+static int alac_set_info(ALACContext *alac)
+{",0
